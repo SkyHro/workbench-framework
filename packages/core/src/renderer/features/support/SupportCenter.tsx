@@ -7,7 +7,6 @@ import { ActionBar, ActionButton } from "../../components/ActionBar";
 import { PageHeader } from "../../components/PageHeader";
 import { ReportCard } from "./ReportCard";
 import { notify, syncNotices, useSupport } from "./state";
-import "./support.css";
 
 function useReportFeedMotion(tab: string, reports: ErrorReport[]) {
   const [motion, setMotion] = useState<{

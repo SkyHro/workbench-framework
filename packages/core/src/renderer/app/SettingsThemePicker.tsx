@@ -7,7 +7,6 @@ import { reportError } from "../features/support/error-reporter";
 import { desk } from "./bridge";
 import { useT } from "./i18n";
 import { guardNavigation, useNavigationStore } from "./navigation-store";
-import "./settings-theme.css";
 
 interface SchemeOption {
   key: string;

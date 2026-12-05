@@ -102,3 +102,30 @@ test("initialWindowBackgroundColor 根据深浅色返回对应的窗口初始背
   assert.equal(initialWindowBackgroundColor(false), "#f2f2f4");
   assert.equal(initialWindowBackgroundColor(true), "#111113");
 });
+
+test("dist/esm/renderer/style.css 内置全量组件与 Arco 样式且产物无散落 CSS 导入", () => {
+  const distRenderer = path.resolve(import.meta.dirname, "../dist/esm/renderer");
+  const bundledCss = fs.readFileSync(path.join(distRenderer, "style.css"), "utf8");
+  for (const selector of [
+    ".arco-btn",
+    ".workbench-settings-modal",
+    ".settings-theme-chip",
+    ".market-filter-chip",
+    ".category-picker-popover",
+    "[data-sketch]",
+    ".support-toast",
+  ]) {
+    assert.ok(bundledCss.includes(selector), `style.css 缺少选择器 ${selector}`);
+  }
+
+  const walk = (dir: string): string[] =>
+    fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+      const full = path.join(dir, entry.name);
+      return entry.isDirectory() ? walk(full) : [full];
+    });
+  for (const file of walk(distRenderer)) {
+    if (!/\.(?:js|d\.ts)$/.test(file)) continue;
+    const text = fs.readFileSync(file, "utf8");
+    assert.doesNotMatch(text, /import\s+["']\.\/[^"']+\.css["']/, `${path.relative(distRenderer, file)} 不应残留相对 CSS 导入`);
+  }
+});

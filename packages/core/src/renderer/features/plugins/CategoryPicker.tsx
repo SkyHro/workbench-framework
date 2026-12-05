@@ -4,7 +4,6 @@ import { ChevronDown, LayoutGrid, Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useT } from "../../app/i18n";
 import { filterCategories, type RankedCategory } from "./categories";
-import "./category-picker.css";
 import { kinds, type MarketCategory, type PluginKind } from "./PluginIdentity";
 
 interface CategoryPickerProps {
