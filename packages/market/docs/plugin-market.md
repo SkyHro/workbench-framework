@@ -13,7 +13,8 @@
 
 | 变量 | 用途 |
 | --- | --- |
-| `WORKBENCH_PUBLISHERS_FILE` | 发布者凭据 JSON 文件路径；未配置时市场仅提供只读目录与下载。 |
+| `WORKBENCH_APPLY_INVITE_CODE` | 可选的自助申请邀请码；设置后调用 `POST /publishers/apply` 或 `workbench-register` 需携带匹配邀请码。 |
+| `WORKBENCH_PUBLISHERS_FILE` | 可选静态发布者凭据 JSON 路径；除此之外，通过自助申请接口签发的发布者会自动持久化至市场 SQLite。 |
 | `WORKBENCH_MARKET_DB` | 市场 SQLite 文件路径，默认 `packages/market/.market.sqlite`。 |
 | `PORT` | 监听端口，默认 `4179`（绑定 `127.0.0.1`，对外服务请配合 HTTPS 反向代理）。 |
 | `WORKBENCH_RELEASE_MARKET_URL` | 桌面端构建时嵌入的默认 HTTPS 市场根地址。 |

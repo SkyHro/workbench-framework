@@ -45,3 +45,41 @@ test("发布校验凭据与体积，下载保留作者的原始字节", async t 
   assert.equal(await (await fetch(url + "fixture.sketch-" + manifest.version + ".json")).text(), bytes);
   assert.equal((await fetch(url + "missing-1.0.0.json")).status, 404);
 });
+
+test("支持作者自助申请命名空间与凭据，校验重名与可选邀请码", async t => {
+  const { server, url } = await serve(0, undefined, { inviteCode: "team-secret", seed: [] });
+  t.after(async () => {
+    const closed = once(server, "close");
+    server.close();
+    await closed;
+  });
+
+  const denied = await fetch(url + "publishers/apply", {
+    method: "POST",
+    body: JSON.stringify({ namespace: "alice", publisher: "Alice", inviteCode: "wrong" }),
+  });
+  assert.equal(denied.status, 403);
+
+  const created = await fetch(url + "publishers/apply", {
+    method: "POST",
+    body: JSON.stringify({ namespace: "alice", publisher: "Alice", inviteCode: "team-secret" }),
+  });
+  assert.equal(created.status, 201);
+  const cred = (await created.json()) as { namespace: string; publisher: string; token: string };
+  assert.equal(cred.namespace, "alice");
+  assert.ok(cred.token.length >= 32);
+
+  const duplicate = await fetch(url + "publishers/apply", {
+    method: "POST",
+    body: JSON.stringify({ namespace: "alice", publisher: "Alice2", inviteCode: "team-secret" }),
+  });
+  assert.equal(duplicate.status, 409);
+
+  const manifest = JSON.parse(await readFile(new URL("../assets/plugins/workbench.sketch-1.1.0.json", import.meta.url), "utf8"));
+  const pubRes = await fetch(url + "publish", {
+    method: "POST",
+    headers: { authorization: "Bearer " + cred.token },
+    body: JSON.stringify({ ...manifest, id: "alice.sketch", publisher: "Alice", engines: { workbench: "^0.1.0" } }),
+  });
+  assert.equal(pubRes.status, 201);
+});

@@ -36,24 +36,25 @@ pnpm add @skyhro/workbench-core @arco-design/web-react react react-dom lucide-re
 
 ---
 
-## 二、开发、调试与发布插件
+## 二、开发、调试与发布插件（免管理员分配凭据）
 
 外部插件作者只需安装 `@skyhro/workbench-plugin-sdk`：
 
 ```bash
 npm i -D @skyhro/workbench-plugin-sdk
 
-npx workbench-init my-plugin --template sandbox --id team.hello
-cd my-plugin
-npx workbench-check manifest.json src/activate.ts
-npx workbench-run manifest.json src/activate.ts
-npx workbench-pack manifest.json src/activate.ts dist/team.hello-1.0.0.json
+# 1. 向目标市场自助申请命名空间与发布凭据（自动保存到 ~/.workbench/credentials.json）
+npx workbench-register alice "Alice" https://your-market.example/
 
-# 上传到自建或公共插件市场
-WORKBENCH_PUBLISH_TOKEN=<token> npx workbench-publish dist/team.hello-1.0.0.json https://your-market.example/
+# 2. 初始化插件工程（支持 sandbox | host | theme | style | locale）
+npx workbench-init my-plugin --template sandbox --id alice.hello
+
+# 3. 源码直接打包并一键上架（自动读取本机凭据）
+cd my-plugin
+npx workbench-publish manifest.json https://your-market.example/ -e src/activate.ts
 ```
 
-业务应用内打开 **插件市场 → 更多 → 加载开发目录** 可免打包热加载调试；打开 **管理市场源** 可增删第三方 HTTPS/本机市场地址。
+工作台内打开 **插件市场 → 更多 → 加载开发目录** 可免打包热加载调试；打开 **管理市场源** 可增删第三方 HTTPS/本机市场地址；也可用 `workbench-check` / `workbench-run` / `workbench-pack` 分步校验或导出离线单文件包。
 
 ---
 

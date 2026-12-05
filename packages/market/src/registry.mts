@@ -1,7 +1,7 @@
 import { parsePackage, metadata } from "@skyhro/workbench-plugin-contract";
 import { comparePluginVersions } from "@skyhro/workbench-plugin-contract/version";
 import { DatabaseSync } from "node:sqlite";
-import { createHash, timingSafeEqual } from "node:crypto";
+import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { readFileSync } from "node:fs";
 
 export interface Publisher { namespace: string; publisher: string; tokenSha256: string }
@@ -20,13 +20,55 @@ class Registry {
     this.seed = seed;
     this.publishers = publishers;
     this.db = new DatabaseSync(database);
-    this.db.exec("CREATE TABLE IF NOT EXISTS releases (id TEXT, version TEXT, entry TEXT NOT NULL, bytes BLOB NOT NULL, PRIMARY KEY(id,version))");
+    this.db.exec(
+      "CREATE TABLE IF NOT EXISTS releases (id TEXT, version TEXT, entry TEXT NOT NULL, bytes BLOB NOT NULL, PRIMARY KEY(id,version));" +
+      "CREATE TABLE IF NOT EXISTS publishers (namespace TEXT PRIMARY KEY, publisher TEXT NOT NULL, token_sha256 TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL);",
+    );
+  }
+  private allPublishers(): Publisher[] {
+    const dynamic = this.db
+      .prepare("SELECT namespace, publisher, token_sha256 FROM publishers")
+      .all()
+      .map((row) => ({
+        namespace: String(row.namespace),
+        publisher: String(row.publisher),
+        tokenSha256: String(row.token_sha256),
+      }));
+    return [...this.publishers, ...dynamic];
+  }
+  applyPublisher(input: { namespace?: unknown; publisher?: unknown; inviteCode?: unknown }, requiredInviteCode?: string) {
+    const invite = requiredInviteCode ?? process.env.WORKBENCH_APPLY_INVITE_CODE;
+    if (invite) {
+      const provided = typeof input.inviteCode === "string" ? input.inviteCode : "";
+      const expectedBuf = Buffer.from(invite);
+      const actualBuf = Buffer.from(provided);
+      if (expectedBuf.length !== actualBuf.length || !timingSafeEqual(expectedBuf, actualBuf)) {
+        throw new MarketError(403, "邀请码无效");
+      }
+    }
+    const namespace = typeof input.namespace === "string" ? input.namespace.trim() : "";
+    const publisher = typeof input.publisher === "string" ? input.publisher.trim() : "";
+    if (!/^[a-z][a-z0-9-]{1,31}$/.test(namespace) || namespace === "workbench") {
+      throw new MarketError(400, "命名空间需为 2-32 位小写字母、数字或连字符，且不能使用 workbench");
+    }
+    if (!publisher || publisher.length > 60) {
+      throw new MarketError(400, "发布者显示名称须为 1 至 60 个字符");
+    }
+    if (this.allPublishers().some((author) => author.namespace === namespace)) {
+      throw new MarketError(409, `命名空间 ${namespace} 已被占用`);
+    }
+    const token = randomBytes(32).toString("hex");
+    const tokenSha256 = hash(token).toString("hex");
+    this.db
+      .prepare("INSERT INTO publishers (namespace, publisher, token_sha256, created_at) VALUES (?, ?, ?, ?)")
+      .run(namespace, publisher, tokenSha256, new Date().toISOString());
+    return { namespace, publisher, token };
   }
   authenticate(header?: string) {
     const match = /^Bearer ([^\s]+)$/.exec(header || "");
     if (match) {
       const digest = hash(match[1]);
-      for (const author of this.publishers) {
+      for (const author of this.allPublishers()) {
         if (timingSafeEqual(digest, Buffer.from(author.tokenSha256, "hex"))) return author;
       }
     }

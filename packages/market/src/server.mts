@@ -7,7 +7,7 @@ import path from "node:path";
 import catalog from "@skyhro/workbench-plugin-contract/catalog.json" with {type: "json"};
 import { Registry, MarketError, readPublishers } from "./registry.mts";
 
-async function serve(port = 0, directory = path.join(import.meta.dirname, "../assets/plugins"), options: { database?: string; publishers?: Publisher[]; seed?: {id: string}[] } = {}) {
+async function serve(port = 0, directory = path.join(import.meta.dirname, "../assets/plugins"), options: { database?: string; publishers?: Publisher[]; seed?: {id: string}[]; inviteCode?: string } = {}) {
   const registry = new Registry(options.database || ":memory:", options.publishers || [], options.seed ?? catalog);
   const app = Fastify({ bodyLimit: MAX_PACKAGE_BYTES, exposeHeadRoutes: false });
   app.server.once("close", () => { if (registry.db.isOpen) registry.db.close(); });
@@ -35,6 +35,13 @@ async function serve(port = 0, directory = path.join(import.meta.dirname, "../as
     return reply.code(status).header("cache-control", "no-store").send({ error: message });
   });
 
+  app.post<{ Body: Buffer }>("/publishers/apply", (request, reply) => {
+    let payload: Record<string, unknown>;
+    try { payload = JSON.parse((request.body ?? Buffer.alloc(0)).toString("utf8")); }
+    catch { throw new MarketError(400, "申请内容需为合法 JSON"); }
+    const created = registry.applyPublisher(payload, options.inviteCode);
+    return reply.code(201).header("cache-control", "no-store").send(created);
+  });
   app.post<{ Body: Buffer }>("/publish", {
     onRequest: async request => {
       request.setDecorator("publisher", registry.authenticate(request.headers.authorization));

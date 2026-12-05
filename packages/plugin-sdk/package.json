@@ -28,7 +28,8 @@
     "workbench-check": "./dist/check.js",
     "workbench-run": "./dist/run.js",
     "workbench-pack": "./dist/pack.js",
-    "workbench-publish": "./dist/publish.js"
+    "workbench-publish": "./dist/publish.js",
+    "workbench-register": "./dist/register.js"
   },
   "files": [
     "dist/*.d.ts",
@@ -43,7 +44,7 @@
     "semver": "^7.8.6"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json && node --input-type=module -e \"import { chmodSync } from 'node:fs'; for (const cli of ['dist/init.js', 'dist/check.js', 'dist/run.js', 'dist/pack.js', 'dist/publish.js']) chmodSync(cli, 0o755)\"",
+    "build": "tsc -p tsconfig.json && node --input-type=module -e \"import { chmodSync } from 'node:fs'; for (const cli of ['dist/init.js', 'dist/check.js', 'dist/run.js', 'dist/pack.js', 'dist/publish.js', 'dist/register.js']) chmodSync(cli, 0o755)\"",
     "prepack": "pnpm run build",
     "test": "pnpm run build && node --test tests/*.test.mts",
     "build:examples": "tsc -p examples/workspace-overview"
