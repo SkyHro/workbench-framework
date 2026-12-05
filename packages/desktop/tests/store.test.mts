@@ -1,12 +1,16 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
+import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
 
 const require = createRequire(import.meta.url);
-const { Store } = require("../dist/main/store") as typeof import("../src/main/store");
+const { migrateDatabase } = require("../dist/main/migrations.js") as typeof import("../src/main/migrations");
+const { WorkspaceStore } = require("../dist/main/workspace-store.js") as typeof import("../src/main/workspace-store");
 
-test("Store 初始化预置示例条目并支持增删查", () => {
-  const store = new Store(":memory:", "0.1.0");
+test("WorkspaceStore 初始化预置示例条目并支持增删查", () => {
+  const db = new DatabaseSync(":memory:");
+  migrateDatabase(db);
+  const store = new WorkspaceStore(db);
   const initial = store.listItems();
   assert.equal(initial.length, 3);
 

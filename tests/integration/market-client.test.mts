@@ -9,7 +9,7 @@ import { DatabaseSync } from "node:sqlite";
 import { serve } from "@workbench/market/server";
 
 const require = createRequire(import.meta.url);
-const { PluginRegistry } = require("../../packages/desktop/dist/main/plugins") as typeof import("../../packages/desktop/src/main/plugins");
+const { PluginRegistry } = require("../../packages/core/dist/cjs/main/plugins") as typeof import("../../packages/core/src/main/plugins");
 const theme = { ...require("../../packages/plugin-sdk/examples/theme.plugin.json"), id: "studio.theme", publisher: "Studio", engines: { workbench: "^0.1.0" } };
 const sketch = { ...require("../../packages/market/assets/plugins/workbench.sketch-1.1.0.json"), id: "studio.sketch", publisher: "Studio", engines: { workbench: "^0.1.0" } };
 

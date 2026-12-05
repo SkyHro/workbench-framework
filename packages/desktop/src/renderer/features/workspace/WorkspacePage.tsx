@@ -1,14 +1,17 @@
 import { Button, Card, Empty, Input, List, Popconfirm, Space, Tag, Typography } from "@arco-design/web-react";
+import {
+  ActionBar,
+  ActionButton,
+  PluginOutlet,
+  SubpageLayout,
+  guardNavigation,
+  reportError,
+  useCatalog,
+  useNavigationStore,
+  useT,
+} from "@workbench/core/renderer";
 import { ArrowLeft, Layers, Plus, Puzzle, RefreshCw, Search, Trash2 } from "lucide-react";
 import { useMemo, useState, type ReactNode } from "react";
-import type { Page } from "../../app/navigation";
-import { useT } from "../../app/i18n";
-import { guardNavigation, useNavigationStore } from "../../app/navigation-store";
-import { ActionBar, ActionButton } from "../../components/ActionBar";
-import { SubpageLayout } from "../../components/SubpageLayout";
-import { PluginOutlet } from "../plugins/PluginOutlet";
-import { useCatalog } from "../plugins/catalog-store";
-import { reportError } from "../support/error-reporter";
 import { CreateItemModal } from "./CreateItemModal";
 import { deleteWorkspaceItem, refreshWorkspace, useWorkspace } from "./workspace-store";
 
@@ -18,7 +21,7 @@ export function WorkspacePage({
   notices,
 }: {
   page: "工作区概览" | "示例列表";
-  nav: (page: Page) => void;
+  nav: (page: string) => void;
   notices: ReactNode;
 }) {
   const t = useT();

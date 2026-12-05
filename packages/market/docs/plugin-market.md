@@ -23,7 +23,13 @@
 
 ## 授予发布权
 
-运营方为外部作者分配唯一命名空间前缀与显示名称，生成随机 Token 后仅把 Token 的 SHA-256 摘要写入 `WORKBENCH_PUBLISHERS_FILE`：
+运营方可使用生成脚本或手动生成凭据，为外部作者分配唯一命名空间前缀与显示名称，并仅把 Token 的 SHA-256 摘要写入 `WORKBENCH_PUBLISHERS_FILE`：
+
+```sh
+pnpm --filter @workbench/market run add-publisher -- team 团队工具组
+```
+
+生成的配置格式如下：
 
 ```json
 [

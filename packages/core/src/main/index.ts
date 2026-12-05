@@ -1,0 +1,13 @@
+export { createWorkbenchMain, type AppMainContext, type WorkbenchMainOptions } from "./create-main";
+export { CoreStore, type CoreStoreOptions } from "./store";
+export { PluginRegistry, type Header, type Listing, type LocalePack, type Manifest, type Palette, type PluginAction, type Theme } from "./plugins";
+export { MarketSourceStore, type ActiveMarketOrigin, type MarketSourceDefaults } from "./plugins/sources";
+export { SupportStore } from "./support/store";
+export { createIssue, issueBase, issueDraft } from "./support/issues";
+export { refreshNotices } from "./support/sync";
+export { registerPluginHandlers, type PluginHostBridge } from "./ipc/plugin-handlers";
+export { registerSettingsHandlers } from "./ipc/settings-handlers";
+export { supportHandlers, type SupportHandlerOptions } from "./support/handlers";
+export { resolveContribution, runContribution, runContributionWithEffects, type ExtensionEffects, type ExtensionExecutionResult } from "./extensions/runtime";
+export { tMain, getMainLocale, syncMainInstalledLocale, setMainPreviewLocale } from "./i18n";
+export type { CoreWorkbench, SupportRefreshResult } from "./model";

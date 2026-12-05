@@ -10,10 +10,11 @@
   "include": [
     "scripts",
     "packages/market",
+    "packages/core/scripts",
+    "packages/core/tests",
     "packages/desktop/scripts",
     "packages/desktop/vite.config.mts",
     "tests",
-    "packages/desktop/src/renderer/app/bridge.ts",
     "packages/desktop/tests",
     "packages/plugin-sdk/tests",
     "packages/plugin-contract/tests"

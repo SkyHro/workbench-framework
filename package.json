@@ -6,8 +6,8 @@
     "start": "pnpm run typecheck && pnpm --filter @workbench/desktop start",
     "build": "pnpm run typecheck && pnpm --filter @workbench/desktop build",
     "test": "pnpm run typecheck && pnpm -r --if-present test && node --test scripts/tests/*.test.mts tests/integration/*.test.mts",
-    "typecheck": "node scripts/check-file-lines.mts && pnpm run build:sources && pnpm --filter @workbench/desktop typecheck && tsc -p tsconfig.tools.json",
-    "build:sources": "pnpm --filter @workbench/plugin-sdk build && pnpm --filter @workbench/plugin-contract build && pnpm --filter @workbench/plugin-sdk build:examples",
+    "typecheck": "node scripts/check-file-lines.mts && pnpm run build:sources && pnpm --filter @workbench/core typecheck && pnpm --filter @workbench/desktop typecheck && tsc -p tsconfig.tools.json",
+    "build:sources": "pnpm --filter @workbench/plugin-sdk build && pnpm --filter @workbench/plugin-contract build && pnpm --filter @workbench/core build && pnpm --filter @workbench/plugin-sdk build:examples",
     "prepare": "pnpm run build:sources"
   },
   "devDependencies": {

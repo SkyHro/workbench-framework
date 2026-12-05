@@ -2,7 +2,8 @@ import { createRequire } from "node:module";
 import { DatabaseSync } from "node:sqlite";
 
 const require = createRequire(import.meta.url);
-const { PluginRegistry } = require("../dist/main/plugins") as typeof import("../src/main/plugins");
+const { PluginRegistry } = require("@workbench/core/main") as typeof import("@workbench/core/main");
+const pkg = require("../package.json") as { version: string };
 const source = require("../dist/main/market-source.json") as typeof import("../src/main/market-source.json");
 
 async function verify() {
@@ -18,9 +19,9 @@ async function verify() {
   delete process.env.WORKBENCH_DEV_MARKET_ID;
   const db = new DatabaseSync(":memory:");
   try {
-    const registry = new PluginRegistry(db);
+    const registry = new PluginRegistry(db, pkg.version, { defaultUrl: source.url || undefined });
     const rows = await registry.refreshMarket();
-    const compatible = rows.filter(row => row.available && row.compatible);
+    const compatible = rows.filter((row) => row.available && row.compatible);
     if (!compatible.length) throw new Error("市场没有适用于本客户端的插件");
     for (const row of compatible) {
       await registry.change(row.manifest.id, "install");
@@ -32,4 +33,4 @@ async function verify() {
     localMarket?.server.close();
   }
 }
-verify().catch(e => { console.error(e.message); process.exitCode = 1; });
+verify().catch((e) => { console.error(e.message); process.exitCode = 1; });

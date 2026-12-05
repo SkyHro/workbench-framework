@@ -1,10 +1,9 @@
-# 桌面工作台
+# 桌面工作台（示例应用）
 
-Electron + React + Arco Design 三栏桌面应用框架。
+基于 `@workbench/core` 构建的 Electron + React 示例工作台，演示如何仅用少量业务代码接入三栏外壳、多市场源插件引擎与自定义扩展点。
 
-## 核心能力
+## 构成说明
 
-1. **导航外壳**：最左固定图标列常驻功能入口与底部工具按钮（通知与反馈、深浅主题切换、设置）；支持收起/展开二级菜单栏（无二级菜单页自动收起）；支持全局统一或按页面隔离的前进/后退历史导航，以及 `Cmd/Ctrl + K` 全局快速搜索。
-2. **示例工作区（[WorkspacePage](src/renderer/features/workspace/WorkspacePage.tsx)）**：内置「工作区概览」与「示例列表」两个子页面，演示数据增删查、全局/实例扩展点（`workspace.overview`、`item.detail`、`item.actions`）挂载与 `StructuredView` 渲染。
-3. **插件市场**：支持浏览目录、免安装试用配色与多语言包、本地导入 JSON、挂载开发目录实时重载、以及 `host` 扩展权限授权与插件配置。
-4. **通知与反馈**：展示公告并记录主/渲染进程未捕获异常，支持通过 GitHub CLI 或浏览器草稿提交 Issue。
+1. **主进程装配（[main.ts](src/main/main.ts)）**：调用 `@workbench/core/main` 的 `createWorkbenchMain`，传入页面路径、业务表迁移、扩展上下文条目回调及 `workspace` IPC 处理器。
+2. **渲染进程装配（[main.tsx](src/renderer/main.tsx)）**：注册应用专属 i18n 词条、图标栏导航与全局搜索条目，渲染 `<WorkbenchApp config={...} />`。
+3. **示例工作区（[WorkspacePage](src/renderer/features/workspace/WorkspacePage.tsx)）**：内置「工作区概览」与「示例列表」两个子页面，演示 SQLite 数据增删查与扩展点挂载。

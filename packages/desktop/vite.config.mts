@@ -1,8 +1,5 @@
 import { defineConfig } from "vite";
 
-// Radix ships this directive for React Server Components. Every module
-// in the Electron renderer already runs on the client.
-const clientDirectiveLine = /^(?:"use client"|'use client');[ \t]*(?=\r?\n|$)/;
 const reactPackages = new Set(["react", "react-dom", "scheduler"]);
 const arcoDeps = new Set([
   "lodash",
@@ -19,20 +16,6 @@ function packageNameOf(id: string): string {
 }
 
 export default defineConfig({
-  plugins: [{
-    name: "strip-client-directive",
-    apply: "build",
-    applyToEnvironment: environment => environment.config.consumer === "client",
-    transform: {
-      filter: {
-        id: /\/node_modules\/@radix-ui\/[^/]+\/dist\/.*\.(?:js|mjs)$/,
-        code: clientDirectiveLine,
-      },
-      handler(code) {
-        return { code: code.replace(clientDirectiveLine, ""), map: null };
-      },
-    },
-  }],
   build: {
     rollupOptions: {
       output: {

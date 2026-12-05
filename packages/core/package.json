@@ -1,0 +1,56 @@
+{
+  "name": "@workbench/core",
+  "version": "0.1.0",
+  "description": "Core Electron + React + Arco Design workbench shell and plugin runtime",
+  "license": "MIT",
+  "exports": {
+    "./shared": {
+      "types": "./dist/esm/shared/index.d.ts",
+      "import": "./dist/esm/shared/index.js",
+      "require": "./dist/cjs/shared/index.js",
+      "default": "./dist/cjs/shared/index.js"
+    },
+    "./main": {
+      "types": "./dist/cjs/main/index.d.ts",
+      "default": "./dist/cjs/main/index.js"
+    },
+    "./preload": "./dist/cjs/main/preload.js",
+    "./renderer": {
+      "types": "./dist/esm/renderer/index.d.ts",
+      "default": "./dist/esm/renderer/index.js"
+    },
+    "./style.css": "./dist/esm/renderer/style.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mts",
+    "typecheck": "tsc -p tsconfig.cjs.json --noEmit && tsc -p tsconfig.esm.json --noEmit",
+    "test": "pnpm run build && node --test tests/*.test.mts"
+  },
+  "dependencies": {
+    "@arco-design/web-react": "^2.66.18",
+    "@jitl/quickjs-wasmfile-release-sync": "^0.32.0",
+    "@workbench/plugin-contract": "workspace:*",
+    "@workbench/plugin-sdk": "workspace:*",
+    "i18next": "^27.2.7",
+    "lucide-react": "^0.468.0",
+    "quickjs-emscripten-core": "^0.32.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-i18next": "^18.0.3",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@workbench/market": "workspace:*",
+    "electron": "45.4.1",
+    "esbuild": "^0.28.2",
+    "typescript": "~5.9.3"
+  }
+}

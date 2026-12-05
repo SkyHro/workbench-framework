@@ -73,7 +73,7 @@ function readPublishers(filename?: string): Publisher[] {
   const authors = JSON.parse(readFileSync(filename, "utf8"));
   const namespaces = new Set(), tokens = new Set();
   for (const a of authors) {
-    if (!/^[a-z][a-z0-9-]*$/.test(a.namespace) || ["ink","workbench"].includes(a.namespace) ||
+    if (!/^[a-z][a-z0-9-]*$/.test(a.namespace) || a.namespace === "workbench" ||
         typeof a.publisher !== "string" || !a.publisher.trim() || !/^[a-f0-9]{64}$/.test(a.tokenSha256) ||
         namespaces.has(a.namespace) || tokens.has(a.tokenSha256)) throw new Error("发布者配置无效");
     namespaces.add(a.namespace); tokens.add(a.tokenSha256);

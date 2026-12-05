@@ -1,12 +1,29 @@
-@import "styles/theme.css";
-@import "styles/base.css";
-@import "styles/elevation.css";
-@import "app/sidebar.css";
-@import "app/secondary-sidebar.css";
-@import "components/subpages.css";
-@import "components/select.css";
-@import "components/action-bar.css";
-@import "app/sidebar-motion.css";
-@import "styles/content.css";
-@import "features/plugins/market.css";
-@import "features/plugins/extensions.css";
+.workspace-item-row {
+  padding: 4px 20px !important;
+  gap: 16px;
+  transition: background-color 140ms ease;
+}
+.workspace-item-row:hover,
+.workspace-item-row:has(:focus-visible) {
+  background: var(--color-fill-2);
+}
+.workspace-item-row .arco-list-item-main {
+  min-width: 0;
+}
+.workspace-item-row .arco-list-item-action {
+  margin-left: 16px !important;
+  flex: none;
+}
+.workspace-item-btn {
+  height: auto !important;
+  padding: 10px 4px !important;
+  text-align: left;
+  justify-content: space-between !important;
+  color: inherit !important;
+  background: transparent !important;
+}
+.workspace-item-btn:hover,
+.workspace-item-btn:focus-visible,
+.workspace-item-btn:active {
+  background: transparent !important;
+}

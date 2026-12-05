@@ -1,7 +1,7 @@
+import { desk } from "@workbench/core/renderer";
+import { formatIpcError } from "@workbench/core/shared";
 import { create } from "zustand";
 import type { CreateWorkspaceItemInput, WorkspaceItem } from "../../../shared/model";
-import { formatIpcError } from "../../../shared/support";
-import { desk } from "../../app/bridge";
 
 interface WorkspaceState {
   items: WorkspaceItem[];
@@ -15,7 +15,9 @@ export const useWorkspace = create<WorkspaceState>(() => ({
   error: "",
 }));
 
-export async function refreshWorkspace(load: () => Promise<WorkspaceItem[]> = () => desk.items()): Promise<void> {
+export async function refreshWorkspace(
+  load: () => Promise<WorkspaceItem[]> = () => desk.invoke<WorkspaceItem[]>("items"),
+): Promise<void> {
   useWorkspace.setState({ busy: true, error: "" });
   try {
     const items = await load();
@@ -26,12 +28,12 @@ export async function refreshWorkspace(load: () => Promise<WorkspaceItem[]> = ()
 }
 
 export async function createWorkspaceItem(input: CreateWorkspaceItemInput): Promise<WorkspaceItem> {
-  const created = await desk.createItem(input);
+  const created = await desk.invoke<WorkspaceItem>("createItem", input);
   await refreshWorkspace();
   return created;
 }
 
 export async function deleteWorkspaceItem(id: string): Promise<void> {
-  await desk.deleteItem(id);
+  await desk.invoke("deleteItem", id);
   await refreshWorkspace();
 }

@@ -14,6 +14,8 @@ export async function stageDesktopApp(root: string, stage: string, manifest: Des
     "package.json",
     "pnpm-workspace.yaml",
     "pnpm-lock.yaml",
+    "packages/core/package.json",
+    "packages/core/dist",
     "packages/desktop/package.json",
     "packages/desktop/dist",
     "packages/market/package.json",

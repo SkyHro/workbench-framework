@@ -1,7 +1,6 @@
 import { Input, Modal, Space } from "@arco-design/web-react";
+import { reportError, useT } from "@workbench/core/renderer";
 import { useState } from "react";
-import { useT } from "../../app/i18n";
-import { reportError } from "../support/error-reporter";
 import { createWorkspaceItem } from "./workspace-store";
 
 export function CreateItemModal({
