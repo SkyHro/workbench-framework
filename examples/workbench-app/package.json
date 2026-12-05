@@ -1,0 +1,28 @@
+{
+  "name": "workbench-app-example",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:ui": "node scripts/build-ui.mts",
+    "build:host": "tsc -p tsconfig.host.json",
+    "build": "pnpm run build:ui && pnpm run build:host",
+    "typecheck": "tsc -p tsconfig.ui.json --noEmit && tsc -p tsconfig.host.json --noEmit",
+    "test": "pnpm run typecheck && pnpm run build && node --test tests/*.test.mts",
+    "start:web": "pnpm run build && node dist/host/web.js",
+    "start:desktop": "pnpm run build && electron dist/host/main.js"
+  },
+  "dependencies": {
+    "@skyhro/workbench-core": "workspace:*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "electron": "45.4.1",
+    "esbuild": "^0.28.2",
+    "typescript": "~5.9.3"
+  }
+}

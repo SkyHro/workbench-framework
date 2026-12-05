@@ -33,78 +33,28 @@ Electron 与 Web 双端一致的三栏工作台内核及插件平台 **npm 基�
 
 ---
 
-## 快速接入示例与启动命令
+## 快速体验与项目接入
 
-UI、样式与状态管理均已内置于 `@skyhro/workbench-core`（已有 `react >= 19` 的项目直接安装主包即可）：
+仓库内置了可运行的双端示例工程 **[examples/workbench-app](examples/workbench-app)**（含 SQLite 迁移、前后端 RPC、Web 与 Electron 启动入口）：
+
+```bash
+pnpm install
+pnpm start:web       # 启动 Web 模式工作台（http://127.0.0.1:4180）
+pnpm start:desktop   # 启动 Electron 桌面窗口
+```
+
+外部项目接入（已有 `react >= 19` 直接安装主包，样式与基础组件均已内置）：
 
 ```bash
 pnpm add @skyhro/workbench-core
+pnpm update @skyhro/workbench-core   # 同步升级公共底座
 ```
 
-### 1. 编写渲染端与宿主入口（完整双端示例见 [packages/core/README.md](packages/core/README.md)）
-
-```tsx
-// src/App.tsx —— 渲染进程（仅需引入内置样式与 <WorkbenchApp />）
-import "@skyhro/workbench-core/style.css";
-import { ActionButton, PageHeader, WorkbenchApp, desk } from "@skyhro/workbench-core/renderer";
-
-export function App() {
-  return (
-    <WorkbenchApp
-      config={{
-        defaultPage: "首页",
-        navItems: [
-          {
-            id: "work",
-            label: "工作台",
-            icon: () => <span>⌘</span>,
-            render: () => (
-              <div style={{ padding: 24 }}>
-                <PageHeader
-                  title="业务首页"
-                  extra={<ActionButton variant="primary" onClick={() => void desk.invoke("hello", "world")}>调用后端</ActionButton>}
-                />
-              </div>
-            ),
-          },
-        ],
-      }}
-    />
-  );
-}
-```
-
-```ts
-// src/server.ts —— Web 服务启动（Node 24+ 可直接运行；Electron 用 createWorkbenchMain）
-import path from "node:path";
-import { createWorkbenchWebServer } from "@skyhro/workbench-core/web";
-
-const web = await createWorkbenchWebServer({
-  uiDir: path.resolve("dist/ui"),
-  port: 4180,
-  registerHandlers: (ctx) => ctx.handleApp("hello", (name: string) => `Hi, ${name}`),
-});
-console.log("Workbench URL:", web.url);
-```
-
-### 2. 启动与升级命令
-
-```bash
-# 打包前端产物并启动纯 Web 工作台（访问 http://127.0.0.1:4180）
-pnpm vite build --outDir dist/ui && node src/server.ts
-
-# 启动 Electron 桌面端（调用 createWorkbenchMain({ pagePath: "./dist/ui/index.html", ... })）
-pnpm exec electron dist/main.js
-
-# 同步升级工作台公共外壳与能力
-pnpm update @skyhro/workbench-core
-```
+完整示例与源码结构见 [examples/workbench-app](examples/workbench-app) 及 [packages/core/README.md](packages/core/README.md)。
 
 ---
 
 ## 插件开发与自助发布
-
-无需管理员分发 Token，作者直接在命令行注册凭据、开发与上架：
 
 ```bash
 npm i -D @skyhro/workbench-plugin-sdk
@@ -113,20 +63,17 @@ npx workbench-init my-plugin --template sandbox --id alice.hello
 cd my-plugin && npx workbench-publish manifest.json https://your-market.example/ -e src/activate.ts
 ```
 
-工作台内打开 **插件市场 → 更多 → 加载开发目录** 可免打包实时调试。
+工作台内通过 **插件市场 → 更多 → 加载开发目录** 可免打包调试；插件工程示例见 [packages/plugin-sdk/examples](packages/plugin-sdk/examples)。
 
 ---
 
-## 本仓库调试、启动与自动发版
+## 仓库校验与自动发版
 
 ```bash
-pnpm install              # 安装依赖
-pnpm test                 # 行数检查（<= 250）+ 全包构建 + 类型检查 + 全部测试
-pnpm run build            # 构建全部 npm 包及市场静态产物
-pnpm --filter @skyhro/workbench-market start  # 本地启动插件市场服务（默认 :4100）
-pnpm run release:npm:dry  # 演练版本自增、tarball 打包与改动日志预览
+pnpm test                                      # 行数检查（<= 250）+ 构建 + 类型检查 + 全部测试
+pnpm run build                                 # 构建全部 npm 包与市场静态产物
+pnpm --filter @skyhro/workbench-market start   # 本地启动插件市场服务（默认 :4100）
+pnpm run release:npm:dry                       # 演练版本递增与改动日志预览
 ```
 
-- **PR 合入发版**：合入受保护的 `master` 后，[publish-npm.yml](.github/workflows/publish-npm.yml) 自动按提交推断版本（`feat!:` → `major`、`feat:` → `minor`、其余 → `patch`），发布变更包、更新 [CHANGELOG.md](CHANGELOG.md) 并创建 GitHub Release。
-
-架构边界见 [docs/architecture.md](docs/architecture.md)。
+PR 合入 `master` 后，[publish-npm.yml](.github/workflows/publish-npm.yml) 按提交前缀自动判断版本（`feat!:` → `major`、`feat:` → `minor`、其余 → `patch`），发布变更包并生成 [CHANGELOG.md](CHANGELOG.md) 与 GitHub Release。架构边界见 [docs/architecture.md](docs/architecture.md)。
