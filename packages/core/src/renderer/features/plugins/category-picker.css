@@ -1,31 +1,82 @@
+.market-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.market-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--color-text-2, var(--muted));
+  font-size: 12.5px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+.market-filter-chip:hover {
+  background: var(--color-fill-2);
+  color: var(--color-text-1, var(--ink));
+}
+.market-filter-chip:focus-visible {
+  outline: 2px solid rgb(var(--primary-6));
+  outline-offset: 1px;
+}
+.market-filter-chip.is-active,
 .category-picker-trigger[aria-expanded="true"] {
-  box-shadow: inset 0 0 0 1px rgb(var(--primary-6));
-  color: rgb(var(--primary-6));
+  background: var(--color-fill-2);
+  border-color: var(--color-border-2, var(--edge));
+  color: var(--color-text-1, var(--ink));
+  font-weight: 500;
+}
+.market-filter-count {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-3, var(--muted));
+}
+.market-filter-chip.is-active .market-filter-count {
+  color: var(--color-text-2, var(--muted));
 }
 .category-picker-trigger svg {
-  width: 15px;
-  height: 15px;
   transition: transform 160ms ease-out;
 }
 .category-picker-trigger[aria-expanded="true"] svg {
   transform: rotate(180deg);
 }
 .category-picker-popover {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   width: min(260px, calc(100vw - 32px));
 }
 .category-picker-option {
-  display: flex;
-  align-items: center;
-  min-height: 36px;
-  border-radius: 6px;
+  padding: 6px 10px !important;
+  min-height: 34px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+.category-picker-option:hover {
+  background: var(--color-fill-1);
 }
 .category-picker-option[aria-selected="true"] {
   background: var(--color-fill-2);
   color: rgb(var(--primary-6));
+  font-weight: 500;
+}
+.category-picker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 8px;
 }
 .category-picker-option svg {
-  width: 15px;
-  height: 15px;
   color: var(--color-text-3, var(--muted));
   flex: none;
 }
@@ -35,7 +86,4 @@
 .category-picker-option[data-empty="true"] {
   color: var(--color-text-3, var(--muted));
   opacity: 0.72;
-}
-.category-picker-option .market-category-count {
-  margin-inline-start: auto;
 }

@@ -1,6 +1,6 @@
-import { Button, Empty, Input, List, Popover, Space, Tag } from "@arco-design/web-react";
+import { Empty, Input, List, Popover, Space } from "@arco-design/web-react";
 import type { RefInputType } from "@arco-design/web-react/es/Input/interface";
-import { Check, ChevronDown, Search } from "lucide-react";
+import { ChevronDown, LayoutGrid, Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useT } from "../../app/i18n";
 import { filterCategories, type RankedCategory } from "./categories";
@@ -42,7 +42,7 @@ export function CategoryPicker({ ordered, totalCount, selected, onSelect }: Cate
         if (next) setQuery("");
       }}
       content={
-        <div role="dialog" className="category-picker-popover" aria-label={t("plugins.picker.dialogAria")} style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+        <div role="dialog" className="category-picker-popover" aria-label={t("plugins.picker.dialogAria")}>
           <Input
             ref={inputRef}
             allowClear
@@ -68,10 +68,11 @@ export function CategoryPicker({ ordered, totalCount, selected, onSelect }: Cate
             <List
               size="small"
               bordered={false}
+              split={false}
               style={{ maxHeight: 260, overflowY: "auto" }}
               dataSource={options}
               render={(option) => {
-                const Icon = option.kind === "all" ? null : kinds[option.kind].Icon;
+                const Icon = option.kind === "all" ? LayoutGrid : kinds[option.kind].Icon;
                 const isSelected = option.kind === selected;
                 return (
                   <List.Item
@@ -80,15 +81,14 @@ export function CategoryPicker({ ordered, totalCount, selected, onSelect }: Cate
                     className="category-picker-option"
                     aria-selected={isSelected}
                     data-empty={option.count === 0 ? "true" : undefined}
-                    style={{ padding: "6px 8px", cursor: "pointer" }}
                     onClick={() => choose(option.kind)}
                   >
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%" }}>
-                      <Space size={6}>
-                        {Icon ? <Icon size={14} /> : <Check size={14} style={{ opacity: isSelected ? 1 : 0 }} />}
+                    <div className="category-picker-row">
+                      <Space size={8}>
+                        <Icon size={14} />
                         <span className="category-picker-label">{option.label}</span>
                       </Space>
-                      <Tag size="small">{option.count}</Tag>
+                      <span className="market-filter-count">{option.count}</span>
                     </div>
                   </List.Item>
                 );
@@ -100,12 +100,10 @@ export function CategoryPicker({ ordered, totalCount, selected, onSelect }: Cate
         </div>
       }
     >
-      <Button ref={triggerRef as never} size="small" type="secondary" className="category-picker-trigger" aria-expanded={open}>
-        <Space size={4}>
-          <span>{t("plugins.picker.trigger")}</span>
-          <ChevronDown size={13} />
-        </Space>
-      </Button>
+      <button ref={triggerRef} type="button" className="market-filter-chip category-picker-trigger" aria-expanded={open}>
+        <span>{t("plugins.picker.trigger")}</span>
+        <ChevronDown size={13} />
+      </button>
     </Popover>
   );
 }

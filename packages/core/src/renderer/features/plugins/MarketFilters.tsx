@@ -1,4 +1,4 @@
-import { Button, Card, Dropdown, Input, Menu, Space, Tag } from "@arco-design/web-react";
+import { Card, Dropdown, Input, Menu } from "@arco-design/web-react";
 import { ChevronDown, Download, RefreshCw, Search } from "lucide-react";
 import type { Listing } from "../../../main/plugins";
 import { useT } from "../../app/i18n";
@@ -37,6 +37,7 @@ export function MarketFilters({
   const counts: Record<string, number> = {};
   for (const item of scoped) counts[item.manifest.kind] = (counts[item.manifest.kind] ?? 0) + 1;
   const { ordered, quick } = rankCategories(getCategoryItems(), counts, category);
+  const hasOverflow = ordered.some((item) => item.count > 0 && !quick.some((q) => q.kind === item.kind));
 
   return (
     <Card size="small">
@@ -94,9 +95,9 @@ export function MarketFilters({
               onChange={onAddressChange}
               style={{ flex: 1 }}
             />
-            <Button type="primary" htmlType="submit" disabled={busy || !address.trim()}>
+            <ActionButton variant="primary" htmlType="submit" disabled={busy || !address.trim()}>
               {t("plugins.filters.readUrl")}
-            </Button>
+            </ActionButton>
           </form>
         )}
         <Input
@@ -107,53 +108,36 @@ export function MarketFilters({
           value={query}
           onChange={onQueryChange}
         />
-        <div role="group" aria-label={t("plugins.filters.groupAria")}>
-          <Space wrap size={8}>
-            <Tag
-              checkable
-              checked={category === "all"}
-              role="button"
-              tabIndex={0}
-              aria-pressed={category === "all"}
-              onCheck={() => onSelectCategory("all")}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  onSelectCategory("all");
-                }
-              }}
-            >
-              {t("plugins.filters.allKinds", { count: scoped.length })}
-            </Tag>
-            {quick.map((item) => {
-              const { Icon } = kinds[item.kind];
-              const active = category === item.kind;
-              return (
-                <Tag
-                  key={item.kind}
-                  checkable
-                  checked={active}
-                  role="button"
-                  tabIndex={0}
-                  aria-pressed={active}
-                  onCheck={() => onSelectCategory(item.kind)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      onSelectCategory(item.kind);
-                    }
-                  }}
-                >
-                  <Space size={4}>
-                    <Icon size={13} />
-                    <span>{item.label}</span>
-                    <span>({item.count})</span>
-                  </Space>
-                </Tag>
-              );
-            })}
+        <div role="group" className="market-filter-bar" aria-label={t("plugins.filters.groupAria")}>
+          <button
+            type="button"
+            className={`market-filter-chip${category === "all" ? " is-active" : ""}`}
+            aria-pressed={category === "all"}
+            onClick={() => onSelectCategory("all")}
+          >
+            <span>{t("plugins.filters.allLabel")}</span>
+            <span className="market-filter-count">{scoped.length}</span>
+          </button>
+          {quick.map((item) => {
+            const { Icon } = kinds[item.kind];
+            const active = category === item.kind;
+            return (
+              <button
+                key={item.kind}
+                type="button"
+                className={`market-filter-chip${active ? " is-active" : ""}`}
+                aria-pressed={active}
+                onClick={() => onSelectCategory(item.kind)}
+              >
+                <Icon size={13} />
+                <span>{item.label}</span>
+                <span className="market-filter-count">{item.count}</span>
+              </button>
+            );
+          })}
+          {hasOverflow && (
             <CategoryPicker ordered={ordered} totalCount={scoped.length} selected={category} onSelect={onSelectCategory} />
-          </Space>
+          )}
         </div>
       </div>
     </Card>
