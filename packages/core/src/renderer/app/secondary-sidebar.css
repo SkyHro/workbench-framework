@@ -129,23 +129,19 @@
   max-height: 320px;
   overflow-y: auto;
 }
-.quick-search-row {
-  width: 100%;
+.quick-search-row.arco-btn {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  height: auto;
   padding: 8px 10px;
-  border: 0;
   border-radius: 8px;
-  background: transparent;
   color: inherit;
-  cursor: pointer;
   text-align: left;
-  transition: background-color 120ms ease;
 }
-.quick-search-row:hover,
-.quick-search-row.is-active {
+.quick-search-row.arco-btn:hover,
+.quick-search-row.is-active.arco-btn {
   background: var(--color-fill-2, rgba(0, 0, 0, 0.05));
 }
 .quick-search-main {

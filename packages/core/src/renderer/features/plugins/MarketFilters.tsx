@@ -1,4 +1,4 @@
-import { Card, Dropdown, Input, Menu } from "@arco-design/web-react";
+import { Button, Card, Dropdown, Input, Menu } from "@arco-design/web-react";
 import { ChevronDown, Download, RefreshCw, Search } from "lucide-react";
 import type { Listing } from "../../../main/plugins";
 import { useT } from "../../app/i18n";
@@ -109,30 +109,32 @@ export function MarketFilters({
           onChange={onQueryChange}
         />
         <div role="group" className="market-filter-bar" aria-label={t("plugins.filters.groupAria")}>
-          <button
-            type="button"
+          <Button
+            size="small"
+            type={category === "all" ? "secondary" : "text"}
             className={`market-filter-chip${category === "all" ? " is-active" : ""}`}
             aria-pressed={category === "all"}
             onClick={() => onSelectCategory("all")}
           >
             <span>{t("plugins.filters.allLabel")}</span>
             <span className="market-filter-count">{scoped.length}</span>
-          </button>
+          </Button>
           {quick.map((item) => {
             const { Icon } = kinds[item.kind];
             const active = category === item.kind;
             return (
-              <button
+              <Button
                 key={item.kind}
-                type="button"
+                size="small"
+                type={active ? "secondary" : "text"}
+                icon={<Icon size={13} />}
                 className={`market-filter-chip${active ? " is-active" : ""}`}
                 aria-pressed={active}
                 onClick={() => onSelectCategory(item.kind)}
               >
-                <Icon size={13} />
                 <span>{item.label}</span>
                 <span className="market-filter-count">{item.count}</span>
-              </button>
+              </Button>
             );
           })}
           {hasOverflow && (

@@ -1,10 +1,9 @@
-import { Empty, Input, List, Popover, Space } from "@arco-design/web-react";
+import { Button, Empty, Input, List, Popover, Space } from "@arco-design/web-react";
 import type { RefInputType } from "@arco-design/web-react/es/Input/interface";
 import { ChevronDown, LayoutGrid, Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useT } from "../../app/i18n";
 import { filterCategories, type RankedCategory } from "./categories";
-import "./category-picker.css";
 import { kinds, type MarketCategory, type PluginKind } from "./PluginIdentity";
 
 interface CategoryPickerProps {
@@ -100,10 +99,16 @@ export function CategoryPicker({ ordered, totalCount, selected, onSelect }: Cate
         </div>
       }
     >
-      <button ref={triggerRef} type="button" className="market-filter-chip category-picker-trigger" aria-expanded={open}>
+      <Button
+        ref={triggerRef as never}
+        size="small"
+        type={open ? "secondary" : "text"}
+        className="market-filter-chip category-picker-trigger"
+        aria-expanded={open}
+      >
         <span>{t("plugins.picker.trigger")}</span>
         <ChevronDown size={13} />
-      </button>
+      </Button>
     </Popover>
   );
 }

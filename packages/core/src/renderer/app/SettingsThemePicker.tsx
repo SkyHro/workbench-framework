@@ -7,7 +7,6 @@ import { reportError } from "../features/support/error-reporter";
 import { desk } from "./bridge";
 import { useT } from "./i18n";
 import { guardNavigation, useNavigationStore } from "./navigation-store";
-import "./settings-theme.css";
 
 interface SchemeOption {
   key: string;
@@ -98,9 +97,9 @@ export function SettingsThemePicker({
       <div className="settings-group-title">{t("settings.theme.groupTitle")}</div>
       <div className="settings-theme-grid" role="radiogroup" aria-label={t("settings.theme.groupTitle")}>
         {options.map((opt) => (
-          <button
+          <Button
             key={opt.key}
-            type="button"
+            type={opt.selected ? "outline" : "secondary"}
             role="radio"
             aria-checked={opt.selected}
             disabled={busy}
@@ -113,7 +112,7 @@ export function SettingsThemePicker({
             </span>
             <span className="settings-theme-name">{opt.label}</span>
             {opt.selected && <Check size={13} />}
-          </button>
+          </Button>
         ))}
       </div>
       {installedThemes.length === 0 && marketTheme && (

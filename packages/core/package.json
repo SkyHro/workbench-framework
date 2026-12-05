@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "description": "Core Electron + React + Arco Design workbench shell and plugin runtime",
   "license": "MIT",
+  "sideEffects": [
+    "**/*.css",
+    "dist/esm/renderer/index.js"
+  ],
   "repository": "github:SkyHro/workbench-framework",
   "publishConfig": {
     "access": "public"
