@@ -2,13 +2,33 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import {
+  findLatestReleaseRef,
+  formatPackageReleaseNotes,
+  inferBumpFromCommits,
+  prependChangelogFile,
+  readCommitsForPaths,
+  type CommitEntry,
+} from "./release-notes.mts";
 
 export type BumpKind = "patch" | "minor" | "major" | "none";
+export type BumpOption = BumpKind | "auto";
 
 export interface PackageTarget {
   key: "sdk" | "contract" | "core";
   dir: string;
   name: string;
+}
+
+interface PlannedRelease {
+  pkg: PackageTarget;
+  manifestPath: string;
+  raw: string;
+  manifest: { version: string };
+  remote: string | null;
+  commits: CommitEntry[];
+  nextVersion: string;
+  notes: string;
 }
 
 const rootDir = path.resolve(import.meta.dirname, "..");
@@ -43,20 +63,16 @@ export function bumpSemver(version: string, kind: BumpKind): string {
 }
 
 export function computeNextVersion(localVersion: string, remoteVersion: string | null, bump: BumpKind): string {
-  if (remoteVersion === null) {
-    return bump === "none" ? localVersion : localVersion;
-  }
-  const base = compareSemver(localVersion, remoteVersion) > 0 ? localVersion : remoteVersion;
-  if (compareSemver(localVersion, remoteVersion) > 0) return localVersion;
-  return bumpSemver(base, bump === "none" ? "patch" : bump);
+  if (remoteVersion === null || compareSemver(localVersion, remoteVersion) > 0) return localVersion;
+  return bumpSemver(remoteVersion, bump === "none" ? "patch" : bump);
 }
 
 export function selectTargets(spec: string): PackageTarget[] {
-  if (spec === "all") return [...PUBLISH_ORDER];
+  if (spec === "all" || spec === "changed") return [...PUBLISH_ORDER];
   const requested = new Set(spec.split(",").map((s) => s.trim()).filter(Boolean));
   if (requested.has("core")) requested.add("contract");
   const picked = PUBLISH_ORDER.filter((p) => requested.has(p.key));
-  if (!picked.length) throw new Error(`未知发布目标: ${spec}（可选 all, sdk, contract, core）`);
+  if (!picked.length) throw new Error(`未知发布目标: ${spec}（可选 changed, all, sdk, contract, core）`);
   return picked;
 }
 
@@ -82,33 +98,62 @@ function parseArgs(argv: string[]) {
     const idx = argv.indexOf(flag);
     return idx >= 0 ? argv[idx + 1] : undefined;
   };
-  const bump = (get("--bump") ?? "patch") as BumpKind;
-  if (!["patch", "minor", "major", "none"].includes(bump)) throw new Error(`不支持的 --bump 值: ${bump}`);
+  const bump = (get("--bump") ?? "patch") as BumpOption;
+  if (!["auto", "patch", "minor", "major", "none"].includes(bump)) {
+    throw new Error(`不支持的 --bump 值: ${bump}`);
+  }
   return {
     bump,
     packages: get("--packages") ?? "all",
     tag: get("--tag") ?? "latest",
     registry: get("--registry"),
+    manifestOut: get("--manifest-out"),
     fromRegistry: argv.includes("--from-registry"),
+    changelog: argv.includes("--changelog"),
     dryRun: argv.includes("--dry-run"),
     skipChecks: argv.includes("--skip-checks"),
   };
 }
 
+function buildPlan(opts: ReturnType<typeof parseArgs>): PlannedRelease[] {
+  const candidates = selectTargets(opts.packages);
+  const onlyChanged = opts.packages === "changed";
+  const selectedKeys = new Set<PackageTarget["key"]>();
+  const analyzed = candidates.map((pkg) => {
+    const manifestPath = path.join(rootDir, pkg.dir, "package.json");
+    const raw = readFileSync(manifestPath, "utf8");
+    const manifest = JSON.parse(raw) as { version: string };
+    const remote = opts.fromRegistry ? queryPublishedVersion(pkg.name, opts.registry) : null;
+    const sinceRef = findLatestReleaseRef(rootDir, pkg.name);
+    const commits = readCommitsForPaths(rootDir, [pkg.dir], sinceRef);
+    const hasPendingLocalBump = remote !== null && compareSemver(manifest.version, remote) > 0;
+    const changed = commits.length > 0 || (opts.fromRegistry && remote === null) || hasPendingLocalBump;
+    if (!onlyChanged || changed) selectedKeys.add(pkg.key);
+    return { pkg, manifestPath, raw, manifest, remote, commits };
+  });
+
+  if (onlyChanged && selectedKeys.has("contract")) selectedKeys.add("core");
+
+  return analyzed
+    .filter((item) => selectedKeys.has(item.pkg.key))
+    .map((item) => {
+      const resolvedBump: BumpKind = opts.bump === "auto" ? inferBumpFromCommits(item.commits) : opts.bump;
+      const nextVersion = opts.fromRegistry
+        ? computeNextVersion(item.manifest.version, item.remote, resolvedBump)
+        : bumpSemver(item.manifest.version, resolvedBump);
+      const notes = formatPackageReleaseNotes(item.pkg.name, nextVersion, item.commits);
+      return { ...item, nextVersion, notes };
+    });
+}
+
 function main() {
   const opts = parseArgs(process.argv.slice(2));
-  const targets = selectTargets(opts.packages);
+  const planned = buildPlan(opts);
+  if (!planned.length) {
+    console.log("未检测到需要发布变更的包，跳过发版。");
+    return;
+  }
   if (!opts.skipChecks) runPnpm(["test"]);
-
-  const planned = targets.map((pkg) => {
-    const manifestPath = path.join(rootDir, pkg.dir, "package.json");
-    const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as { version: string };
-    const remote = opts.fromRegistry ? queryPublishedVersion(pkg.name, opts.registry) : null;
-    const nextVersion = opts.fromRegistry
-      ? computeNextVersion(manifest.version, remote, opts.bump)
-      : bumpSemver(manifest.version, opts.bump);
-    return { pkg, manifestPath, raw: readFileSync(manifestPath, "utf8"), manifest, remote, nextVersion };
-  });
 
   const tempPackDir = opts.dryRun ? mkdtempSync(path.join(os.tmpdir(), "wb-npm-dry-")) : "";
   try {
@@ -125,8 +170,17 @@ function main() {
         runPnpm(pubArgs, pkgCwd);
       }
     }
+
     if (opts.dryRun) {
-      console.log(`Dry-run 校验完成（tarball 已验证可打包含依赖替换），未改动仓库版本号。`);
+      console.log("Dry-run 校验完成（tarball 已验证可打包含依赖替换），未改动仓库版本号。\n");
+      for (const item of planned) console.log(item.notes + "\n");
+      return;
+    }
+
+    if (opts.changelog) prependChangelogFile(path.join(rootDir, "CHANGELOG.md"), planned.map((p) => p.notes));
+    if (opts.manifestOut) {
+      const records = planned.map((p) => ({ tag: `${p.pkg.name}@${p.nextVersion}`, name: p.pkg.name, version: p.nextVersion, notes: p.notes }));
+      writeFileSync(opts.manifestOut, JSON.stringify(records, null, 2) + "\n", "utf8");
     }
   } finally {
     if (opts.dryRun) {

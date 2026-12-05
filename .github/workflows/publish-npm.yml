@@ -10,17 +10,17 @@ on:
   workflow_dispatch:
     inputs:
       bump:
-        description: Version bump kind
+        description: Version bump kind (auto inspects commits since last release)
         required: true
-        default: patch
+        default: auto
         type: choice
-        options: [patch, minor, major]
+        options: [auto, patch, minor, major]
       packages:
         description: Packages to publish
         required: true
-        default: all
+        default: changed
         type: choice
-        options: [all, core, sdk]
+        options: [changed, all, core, sdk]
       dry_run:
         description: Dry run only (pack without publishing)
         required: true
@@ -29,12 +29,15 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: pnpm/action-setup@v4
         with:
           version: 8.15.9
@@ -52,24 +55,50 @@ jobs:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: echo "configured=$([ -n "$NPM_TOKEN" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
-      - name: Auto-bump and publish to npm
+      - name: Auto-bump, generate changelog and publish to npm
         if: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) || steps.auth.outputs.configured == 'true' }}
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
-          args="--from-registry --skip-checks --bump ${{ inputs.bump || 'patch' }} --packages ${{ inputs.packages || 'all' }}"
+          args="--from-registry --skip-checks --changelog --manifest-out /tmp/release-manifest.json --bump ${{ inputs.bump || 'auto' }} --packages ${{ inputs.packages || 'changed' }}"
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             args="$args --dry-run"
           fi
           node scripts/release-npm.mts $args
 
-      - name: Commit bumped versions
+      - name: Commit changelog, tag and create GitHub Releases
         if: ${{ steps.auth.outputs.configured == 'true' && inputs.dry_run != true }}
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          if [ ! -s /tmp/release-manifest.json ]; then
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add packages/core/package.json packages/plugin-contract/package.json packages/plugin-sdk/package.json
+          git add packages/core/package.json packages/plugin-contract/package.json packages/plugin-sdk/package.json CHANGELOG.md
           if ! git diff --cached --quiet; then
-            git commit -m "chore(release): bump published package versions [skip ci]"
-            git push
+            git commit -m "chore(release): publish packages and update changelog [skip ci]"
+            if ! git push; then
+              branch="release/bump-${{ github.run_number }}-${{ github.run_attempt }}"
+              git checkout -b "$branch"
+              git push -u origin "$branch"
+              gh pr create --base master --head "$branch" \
+                --title "chore(release): publish packages and update changelog [skip ci]" \
+                --body "自动同步本次 npm 发版后的版本号与 CHANGELOG.md。"
+            fi
           fi
+          node --input-type=module -e '
+            import { execFileSync } from "node:child_process";
+            import { readFileSync } from "node:fs";
+            const items = JSON.parse(readFileSync("/tmp/release-manifest.json", "utf8"));
+            for (const item of items) {
+              try {
+                execFileSync("git", ["rev-parse", item.tag], { stdio: "ignore" });
+              } catch {
+                execFileSync("git", ["tag", item.tag], { stdio: "inherit" });
+                execFileSync("git", ["push", "origin", item.tag], { stdio: "inherit" });
+                execFileSync("gh", ["release", "create", item.tag, "--title", item.tag, "--notes", item.notes], { stdio: "inherit" });
+              }
+            }
+          '
