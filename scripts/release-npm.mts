@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import {
@@ -155,19 +155,22 @@ function main() {
   }
   if (!opts.skipChecks) runPnpm(["test"]);
 
-  const tempPackDir = opts.dryRun ? mkdtempSync(path.join(os.tmpdir(), "wb-npm-dry-")) : "";
+  const tempPackDir = mkdtempSync(path.join(os.tmpdir(), "wb-npm-pack-"));
   try {
     for (const item of planned) {
       const updated = { ...item.manifest, version: item.nextVersion };
       writeFileSync(item.manifestPath, JSON.stringify(updated, null, 2) + "\n", "utf8");
       console.log(`${item.pkg.name}: ${item.manifest.version}${item.remote ? ` (npm:${item.remote})` : ""} -> ${item.nextVersion}`);
       const pkgCwd = path.join(rootDir, item.pkg.dir);
-      if (opts.dryRun) {
-        runPnpm(["pack", "--pack-destination", tempPackDir], pkgCwd);
-      } else {
-        const pubArgs = ["publish", "--no-git-checks", "--access", "public", "--tag", opts.tag];
+      const itemPackDir = path.join(tempPackDir, item.pkg.key);
+      mkdirSync(itemPackDir, { recursive: true });
+      runPnpm(["pack", "--pack-destination", itemPackDir], pkgCwd);
+      if (!opts.dryRun) {
+        const tgz = readdirSync(itemPackDir).find((f) => f.endsWith(".tgz"));
+        if (!tgz) throw new Error(`未找到打包产物 tarball: ${item.pkg.name}`);
+        const pubArgs = ["publish", path.join(itemPackDir, tgz), "--access", "public", "--tag", opts.tag];
         if (opts.registry) pubArgs.push("--registry", opts.registry);
-        runPnpm(pubArgs, pkgCwd);
+        execFileSync("npm", pubArgs, { cwd: pkgCwd, stdio: "inherit", shell: process.platform === "win32" });
       }
     }
 
