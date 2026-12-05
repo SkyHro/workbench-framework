@@ -9,5 +9,6 @@ graphify-out/
 
 .market.sqlite*
 .market-publishers.json
+.web-data/
 release/
 graphify-out/

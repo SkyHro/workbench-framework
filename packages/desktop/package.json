@@ -9,6 +9,7 @@
     "build:main": "tsc -p src/main",
     "build": "pnpm --filter @workbench/core build && pnpm run build:main && node scripts/configure.mts && vite build --base ./ --outDir dist/ui --emptyOutDir",
     "start": "pnpm run build && node scripts/start.mts",
+    "start:web": "pnpm run build && node scripts/start.mts --web",
     "verify:release": "pnpm --dir ../.. run build && node scripts/verify-release.mts",
     "package:mac": "pnpm run verify:release && node scripts/package-macos.mts",
     "package:win": "pnpm run verify:release && node scripts/package-windows.mts",

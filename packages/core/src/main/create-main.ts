@@ -1,46 +1,33 @@
-import { app, BrowserWindow, ipcMain, nativeTheme } from "electron";
+import { app, BrowserWindow, dialog, ipcMain, nativeTheme, shell } from "electron";
+import * as fs from "node:fs/promises";
 import * as path from "node:path";
-import type { DatabaseSync } from "node:sqlite";
 import { pathToFileURL } from "node:url";
-import { registerExtraMessages } from "../shared/i18n";
-import type { CorePluginItem } from "../shared/model";
+import { MAX_PACKAGE_BYTES } from "@workbench/plugin-sdk";
 import { initialWindowBackgroundColor } from "../shared/workbench-settings";
+import {
+  captureCoreHandlerError,
+  initExtraMessages,
+  wireCoreAndAppHandlers,
+  type WorkbenchBaseOptions,
+  type WorkbenchHostContext,
+} from "./core-setup";
 import { tMain } from "./i18n";
-import { registerPluginHandlers } from "./ipc/plugin-handlers";
-import { registerSettingsHandlers } from "./ipc/settings-handlers";
 import { CoreStore } from "./store";
-import { supportHandlers } from "./support/handlers";
 import { loadWindowBounds, trackWindowBounds } from "./window-bounds";
 
-export interface AppMainContext {
-  db: DatabaseSync;
-  core: CoreStore;
-  win: () => BrowserWindow;
-  handleApp: (channel: string, fn: (...args: any[]) => unknown) => void;
-  notifyApp: (channel: string, payload?: unknown) => void;
-}
+export type AppMainContext = WorkbenchHostContext;
 
-export interface WorkbenchMainOptions {
+export interface WorkbenchMainOptions extends WorkbenchBaseOptions {
   pagePath: string;
   iconPath?: string;
-  title?: string;
   dbName?: string;
-  issueRepo?: string;
-  defaultMarketUrl?: string;
-  defaultMarketName?: string;
-  extraMessages?: Record<string, string>;
-  migrations?: (db: DatabaseSync) => void;
-  registerHandlers?: (ctx: AppMainContext) => void;
-  resolveItem?: (db: DatabaseSync, id: unknown) => CorePluginItem | Promise<CorePluginItem>;
-  listItems?: (db: DatabaseSync) => CorePluginItem[] | Promise<CorePluginItem[]>;
-  onRefresh?: (ctx: AppMainContext) => Promise<void>;
 }
 
 const LOCALE_AFFECTING = new Set(["previewPlugin", "changePlugin", "mountDevPlugin", "reloadDevPlugin", "unmountDevPlugin"]);
 
 /** Boots Electron BrowserWindow, SQLite stores, plugin runtime and IPC handlers. */
 export function createWorkbenchMain(options: WorkbenchMainOptions): void {
-  if (options.extraMessages) registerExtraMessages(options.extraMessages);
+  initExtraMessages(options.extraMessages);
 
   let win: BrowserWindow | null = null;
   let core: CoreStore;
@@ -64,31 +51,64 @@ export function createWorkbenchMain(options: WorkbenchMainOptions): void {
         if (prefix === "desk:" && LOCALE_AFFECTING.has(name)) syncWindowTitle();
         return result;
       } catch (error) {
-        if (!name.startsWith("support")) core.support.capture(tMain("main.ipc.operationFailed"), name, error);
+        captureCoreHandlerError(core, prefix, name, error);
         throw error;
       }
     });
   }
 
   function setupHandlers() {
-    const handleCore = (name: string, fn: (...args: any[]) => unknown) => registerIpc("desk:", name, fn);
-    const appCtx: AppMainContext = {
-      db: core.getDb(),
+    wireCoreAndAppHandlers(
       core,
-      win: () => win!,
-      handleApp: (channel, fn) => registerIpc("app:", channel, fn),
-      notifyApp: (channel, payload) => { win?.webContents.send("app:" + channel, payload); },
-    };
-
-    core.support.changed = () => win?.webContents.send("desk:supportChanged");
-    supportHandlers(handleCore, core.support, { issueRepo: options.issueRepo, marketUrl: options.defaultMarketUrl });
-    registerPluginHandlers(handleCore, core.plugins, () => win!, {
-      resolveItem: options.resolveItem ? (id) => options.resolveItem!(core.getDb(), id) : undefined,
-      listItems: options.listItems ? () => options.listItems!(core.getDb()) : undefined,
-      onRefresh: options.onRefresh ? () => options.onRefresh!(appCtx) : undefined,
-    });
-    registerSettingsHandlers(handleCore, () => win!);
-    options.registerHandlers?.(appCtx);
+      options,
+      (name, fn) => registerIpc("desk:", name, fn),
+      (ch, fn) => registerIpc("app:", ch, fn),
+      () => win?.webContents.send("desk:supportChanged"),
+      (ch, payload) => { win?.webContents.send("app:" + ch, payload); },
+      {
+        openExternal: (url) => shell.openExternal(url),
+        pickDevDirectory: async () => {
+          const chosen = await dialog.showOpenDialog(win!, { title: tMain("main.plugins.mountDevTitle"), properties: ["openDirectory"] });
+          return chosen.canceled || !chosen.filePaths[0] ? null : chosen.filePaths[0];
+        },
+        pickPluginJson: async () => {
+          const file = await dialog.showOpenDialog(win!, {
+            title: tMain("main.plugins.importTitle"),
+            properties: ["openFile"],
+            filters: [{ name: tMain("main.plugins.manifestFilter"), extensions: ["json"] }],
+          });
+          if (file.canceled || !file.filePaths[0]) return null;
+          if ((await fs.stat(file.filePaths[0])).size > MAX_PACKAGE_BYTES) throw new Error(tMain("main.plugins.sizeLimit"));
+          return JSON.parse(await fs.readFile(file.filePaths[0], "utf8"));
+        },
+        saveMarkdown: async (title, defaultPath, content) => {
+          const res = await dialog.showSaveDialog(win!, { title, defaultPath, filters: [{ name: "Markdown", extensions: ["md"] }] });
+          if (res.canceled || !res.filePath) return false;
+          await fs.writeFile(res.filePath, content, "utf8");
+          return true;
+        },
+        saveSettings: async (content) => {
+          const res = await dialog.showSaveDialog(win!, {
+            title: tMain("main.settings.exportTitle"),
+            defaultPath: "workbench-settings.json",
+            filters: [{ name: tMain("main.settings.jsonFilter"), extensions: ["json"] }],
+          });
+          if (res.canceled || !res.filePath) return false;
+          await fs.writeFile(res.filePath, content, "utf8");
+          return true;
+        },
+        readSettings: async () => {
+          const file = await dialog.showOpenDialog(win!, {
+            title: tMain("main.settings.importTitle"),
+            properties: ["openFile"],
+            filters: [{ name: tMain("main.settings.jsonFilter"), extensions: ["json"] }],
+          });
+          if (file.canceled || !file.filePaths[0]) return null;
+          if ((await fs.stat(file.filePaths[0])).size > 1024 * 1024) throw new Error(tMain("main.settings.sizeLimit"));
+          return fs.readFile(file.filePaths[0], "utf8");
+        },
+      },
+    );
   }
 
   function openWindow() {

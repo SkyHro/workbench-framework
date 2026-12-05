@@ -9,8 +9,9 @@ export * from "../shared/model";
 
 export type SupportRefreshResult = { ok: true; latest: string | null } | { ok: false };
 
-/** Core IPC bridge exposed to renderer via window.desk. */
+/** Core bridge exposed on window.desk (Electron preload or Web HTTP/SSE adapter). */
 export interface CoreWorkbench {
+  platformMode?: "desktop" | "web";
   supportState(): Promise<SupportSnapshot>;
   supportRefresh(): Promise<SupportRefreshResult>;
   supportRead(ids: string[]): Promise<void>;
@@ -18,7 +19,7 @@ export interface CoreWorkbench {
   supportNote(id: string, note: string): Promise<void>;
   supportNew(): Promise<void>;
   supportSeen(ids: string[]): Promise<void>;
-  supportIssue(id: string, mode: "browser" | "create", note?: string): Promise<void>;
+  supportIssue(id: string, mode: "browser" | "create", note?: string): Promise<void | { openUrl?: string }>;
   onSupportChanged(listener: () => void): () => void;
   refreshMarket(): Promise<Listing[]>;
   plugins(): Promise<Listing[]>;

@@ -7,6 +7,7 @@ import { ExtensionPage } from "../features/plugins/ExtensionPage";
 import { Marketplace } from "../features/plugins/Marketplace";
 import { SupportCenter } from "../features/support/SupportCenter";
 import { SupportEvents } from "../features/support/SupportEvents";
+import { desk } from "./bridge";
 import { getAppConfig, setAppConfig, type WorkbenchAppConfig } from "./app-registry";
 import { toggleSidebar, useAppearance } from "./appearance-store";
 import { registerRendererMessages, rendererI18n, useT } from "./i18n";
@@ -65,7 +66,8 @@ export function WorkbenchApp({ config }: { config: WorkbenchAppConfig }) {
   const canForward = canGoForwardInPage({ historyState, page, extensionPageKey });
 
   useLayoutEffect(() => {
-    document.documentElement.classList.toggle("is-mac", /mac/i.test(navigator.platform));
+    const isMacDesktop = desk?.platformMode !== "web" && /mac/i.test(navigator.platform);
+    document.documentElement.classList.toggle("is-mac", isMacDesktop);
   }, []);
 
   useLayoutEffect(() => {

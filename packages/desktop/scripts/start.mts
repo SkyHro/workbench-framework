@@ -83,12 +83,13 @@ async function startLocalMarket() {
 }
 
 (async () => {
+  const isWeb = process.argv.includes("--web");
   const address = process.env.WORKBENCH_MARKET_URL || require("../dist/main/market-source.json").url;
   const local = address ? null : await startLocalMarket();
   if (local) console.log("插件市场", local.url);
-  const electronExec = require("electron") as string;
-  const executable = process.platform === "darwin" ? resolveMacDevExecutable(electronExec) : electronExec;
-  const child = spawn(executable, [desktopRoot], {
+  const cmd = isWeb ? process.execPath : (process.platform === "darwin" ? resolveMacDevExecutable(require("electron") as string) : require("electron") as string);
+  const args = isWeb ? [resolvePath(desktopRoot, "dist/main/web.js")] : [desktopRoot];
+  const child = spawn(cmd, args, {
     stdio: "inherit",
     env: {
       ...process.env,

@@ -14,6 +14,10 @@
       "types": "./dist/cjs/main/index.d.ts",
       "default": "./dist/cjs/main/index.js"
     },
+    "./web": {
+      "types": "./dist/cjs/main/web-index.d.ts",
+      "default": "./dist/cjs/main/web-index.js"
+    },
     "./preload": "./dist/cjs/main/preload.js",
     "./renderer": {
       "types": "./dist/esm/renderer/index.d.ts",

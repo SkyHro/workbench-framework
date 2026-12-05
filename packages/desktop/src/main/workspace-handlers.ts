@@ -1,8 +1,8 @@
-import { tMain, type AppMainContext } from "@workbench/core/main";
+import { tMain, type WorkbenchHostContext } from "@workbench/core/web";
 import type { CreateWorkspaceItemInput } from "../shared/model";
 import { WorkspaceStore } from "./workspace-store";
 
-export function registerWorkspaceHandlers(ctx: AppMainContext, store: WorkspaceStore): void {
+export function registerWorkspaceHandlers(ctx: WorkbenchHostContext, store: WorkspaceStore): void {
   const notify = () => ctx.notifyApp("workspaceChanged");
 
   ctx.handleApp("items", () => store.listItems());

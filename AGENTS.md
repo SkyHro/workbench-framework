@@ -8,7 +8,8 @@
 | --- | --- |
 | 安装依赖 | `pnpm install` |
 | 启动工作台（含本地市场） | `pnpm start` |
-| 构建桌面应用 | `pnpm run build` |
+| 启动 Web 版工作台（含本地市场） | `pnpm run start:web` |
+| 构建桌面与 Web 产物 | `pnpm run build` |
 | 检查类型与文件行数 | `pnpm run typecheck` |
 | 运行全部测试 | `pnpm test` |
 | 添加市场发布者凭据 | `pnpm --filter @workbench/market run add-publisher -- <namespace> <publisher>` |

@@ -1,4 +1,5 @@
 import type { CoreWorkbench } from "../../main/model";
+import { createWebBridge } from "./web-bridge";
 
 declare global {
   interface Window {
@@ -6,4 +7,8 @@ declare global {
   }
 }
 
-export const desk = window.desk;
+if (typeof window !== "undefined" && !window.desk) {
+  window.desk = createWebBridge();
+}
+
+export const desk = (typeof window !== "undefined" ? window.desk : undefined) as CoreWorkbench;

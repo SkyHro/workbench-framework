@@ -8,6 +8,7 @@ function subscribe<T = unknown>(channel: string, listener: (payload: T) => void)
 }
 
 const api: CoreWorkbench = {
+  platformMode: "desktop",
   supportState: () => ipcRenderer.invoke("desk:supportState"),
   supportRefresh: () => ipcRenderer.invoke("desk:supportRefresh"),
   supportRead: ids => ipcRenderer.invoke("desk:supportRead", ids),

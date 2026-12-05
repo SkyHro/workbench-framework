@@ -1,4 +1,3 @@
-import { shell } from "electron";
 import { tMain } from "../i18n";
 import type { SupportRefreshResult } from "../model";
 import { createIssue, issueBaseFor, issueDraft } from "./issues";
@@ -9,6 +8,7 @@ import { issueRepo as defaultIssueRepo } from "./types";
 export interface SupportHandlerOptions {
   issueRepo?: string;
   marketUrl?: string;
+  openExternal?: (url: string) => Promise<void>;
 }
 
 export function supportHandlers(
@@ -26,18 +26,24 @@ export function supportHandlers(
     refresh ??= refreshNotices(store, options.marketUrl).finally(() => { refresh = undefined; });
     return refresh;
   });
-  handle("supportRead", ids => {
-    if (!Array.isArray(ids) || ids.length > 100 || ids.some(id => typeof id !== "string")) throw Error(tMain("main.support.invalidNoticeIds"));
+  handle("supportRead", (ids) => {
+    if (!Array.isArray(ids) || ids.length > 100 || ids.some((id) => typeof id !== "string")) {
+      throw Error(tMain("main.support.invalidNoticeIds"));
+    }
     store.markRead(ids);
   });
-  handle("supportSeen", ids => {
-    if (!Array.isArray(ids) || ids.length > 200 || ids.some(id => typeof id !== "string")) throw Error(tMain("main.support.invalidReportIds"));
+  handle("supportSeen", (ids) => {
+    if (!Array.isArray(ids) || ids.length > 200 || ids.some((id) => typeof id !== "string")) {
+      throw Error(tMain("main.support.invalidReportIds"));
+    }
     store.markSeen(ids);
   });
   handle("supportNote", (id, note) => { store.setNote(id, note); store.changed?.(); });
   handle("supportNew", () => store.capture("使用问题", tMain("main.support.userFeedbackStack")));
   handle("supportCapture", (type, stack, eventKey) => {
-    if (type !== "error" && type !== "unhandledrejection" && type !== "renderer") throw Error(tMain("main.support.invalidErrorSource"));
+    if (type !== "error" && type !== "unhandledrejection" && type !== "renderer") {
+      throw Error(tMain("main.support.invalidErrorSource"));
+    }
     const kind = type === "renderer" ? tMain("main.support.rendererErrKind") : tMain("main.support.pageErrKind");
     const key = typeof eventKey === "string" && eventKey ? eventKey.slice(0, 128) : undefined;
     store.capture(kind, type, typeof stack === "string" ? stack.slice(0, 16000) : "", key);
@@ -46,13 +52,19 @@ export function supportHandlers(
     if (pending.has(id)) throw Error(tMain("main.support.issuePending"));
     store.setNote(id, note);
     const report = store.report(id);
-    if (report.issue) return shell.openExternal(base + "/" + report.issue);
+    if (report.issue) {
+      const targetUrl = base + "/" + report.issue;
+      if (options.openExternal) { await options.openExternal(targetUrl); return; }
+      return { openUrl: targetUrl };
+    }
     if (report.kind === "使用问题" && !report.note) throw Error(tMain("main.support.reproRequired"));
     pending.add(id);
     try {
       if (mode === "browser") {
-        await shell.openExternal(issueDraft(report, repo));
+        const draftUrl = issueDraft(report, repo);
+        if (options.openExternal) await options.openExternal(draftUrl);
         store.receipt(id, null);
+        return options.openExternal ? undefined : { openUrl: draftUrl };
       } else if (mode === "create") {
         let number;
         try { number = await createIssue(report, undefined, repo); }

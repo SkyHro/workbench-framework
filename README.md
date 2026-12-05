@@ -1,8 +1,10 @@
 # Workbench Framework
 
-通用的 Electron + React + Arco Design 三栏桌面应用与插件平台框架。
+通用的 Electron（macOS / Windows / Linux）与 Web 双模三栏工作台及插件平台框架。
 
 ## 核心特性
+
+- **双端运行（桌面跨端 + Web）**：一套业务代码与插件生态同时运行于 Electron 桌面端（`pnpm start`）与浏览器 Web 模式（`pnpm run start:web`，内置 Node HTTP/SSE 服务及浏览器文件/外链适配）。
 
 - **版本化内核（`@workbench/core`）**：将三栏导航外壳、前进/后退历史栈（10–200 条可配置）、快速搜索（`Cmd/Ctrl + K`）、设置导入导出、通知中心以及插件运行时抽离为独立核心包，业务应用仅需配置 `WorkbenchApp` 与 `createWorkbenchMain` 即可无痛升级。
 - **插件运行引擎与多市场源**：
@@ -20,7 +22,8 @@
 
 ```bash
 pnpm install
-pnpm start        # 自动构建核心包、启动本地市场并打开桌面端
+pnpm start          # 自动构建核心包、启动本地市场并打开 Electron 桌面端
+pnpm run start:web  # 启动本地市场与 Web 服务（默认 http://127.0.0.1:4180/）
 pnpm run typecheck
 pnpm test
 ```
