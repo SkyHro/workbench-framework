@@ -19,7 +19,6 @@ import {
   importWorkbenchSettingsFile,
   resetWorkbenchSettings,
 } from "./workbench-settings-actions";
-import "./settings-modal.css";
 
 interface SettingsModalProps {
   visible: boolean;
