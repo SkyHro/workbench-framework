@@ -1,4 +1,4 @@
-import { Modal } from "@arco-design/web-react";
+import { Button, Modal } from "@arco-design/web-react";
 import { Compass, Download, Palette, RotateCcw, Upload, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
@@ -119,55 +119,69 @@ export function SettingsModal({ visible, onClose }: SettingsModalProps) {
               const label =
                 section.id === "navigation" ? t("settings.section.navigation.title") : t("settings.section.appearance.title");
               return (
-                <button
+                <Button
                   key={section.id}
-                  type="button"
+                  type={selected ? "secondary" : "text"}
+                  long
+                  size="small"
                   role="tab"
                   aria-selected={selected}
+                  icon={<Icon size={15} />}
                   className={`settings-nav-item${selected ? " is-active" : ""}`}
                   onClick={() => setActiveSection(section.id)}
                 >
-                  <Icon size={15} />
-                  <span>{label}</span>
-                </button>
+                  {label}
+                </Button>
               );
             })}
           </div>
           <div className="settings-sidebar-footer">
-            <button
-              type="button"
+            <Button
+              type="text"
+              long
+              size="small"
+              icon={<Download size={14} />}
               className="settings-sidebar-action"
               disabled={busyAction !== null}
               onClick={() => void handleExport()}
             >
-              <Download size={14} />
-              <span>{t("settings.export")}</span>
-            </button>
-            <button
-              type="button"
+              {t("settings.export")}
+            </Button>
+            <Button
+              type="text"
+              long
+              size="small"
+              icon={<Upload size={14} />}
               className="settings-sidebar-action"
               disabled={busyAction !== null}
               onClick={() => void handleImport()}
             >
-              <Upload size={14} />
-              <span>{t("settings.import")}</span>
-            </button>
-            <button
-              type="button"
+              {t("settings.import")}
+            </Button>
+            <Button
+              type="text"
+              long
+              size="small"
+              icon={<RotateCcw size={14} />}
               className="settings-sidebar-action"
               disabled={busyAction !== null}
               onClick={handleReset}
             >
-              <RotateCcw size={14} />
-              <span>{t("settings.reset")}</span>
-            </button>
+              {t("settings.reset")}
+            </Button>
           </div>
         </div>
 
         <div className="settings-main" role="tabpanel" aria-label={sectionTitle}>
-          <button type="button" className="settings-close-btn" aria-label={t("settings.closeAria")} onClick={onClose}>
-            <X size={16} />
-          </button>
+          <Button
+            type="text"
+            size="small"
+            shape="circle"
+            icon={<X size={16} />}
+            className="settings-close-btn"
+            aria-label={t("settings.closeAria")}
+            onClick={onClose}
+          />
 
           <div className="settings-pane-header">
             <div className="settings-pane-title">{sectionTitle}</div>

@@ -79,7 +79,7 @@
   border-color: rgb(var(--primary-5)) !important;
   background: var(--color-bg-2) !important;
 }
-:root:not([data-sketch]) .arco-btn:not(.arco-btn-circle):not(.arco-btn-long) {
+:root:not([data-sketch]) .arco-btn:not(.arco-btn-circle):not(.arco-btn-long):not([role="radio"]) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -89,7 +89,7 @@
 .arco-btn {
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease, opacity 140ms ease;
 }
-:root:not([data-sketch]) .arco-btn:not(.arco-btn-mini):not(.arco-btn-small):not(.arco-btn-large):not(.arco-btn-text) {
+:root:not([data-sketch]) .arco-btn:not(.arco-btn-mini):not(.arco-btn-small):not(.arco-btn-large):not(.arco-btn-text):not([role="radio"]) {
   height: 34px;
   min-height: 34px;
 }
@@ -108,7 +108,7 @@
   flex: none;
   margin-right: 0 !important;
 }
-:root:not([data-sketch]) .arco-btn-secondary {
+:root:not([data-sketch]) .arco-btn-secondary:not([role="radio"]) {
   border-color: transparent;
   background: var(--color-fill-2);
 }

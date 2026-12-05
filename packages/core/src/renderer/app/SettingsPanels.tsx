@@ -1,4 +1,4 @@
-import { InputNumber, Switch } from "@arco-design/web-react";
+import { Button, InputNumber, Switch } from "@arco-design/web-react";
 import { Globe, LayoutPanelLeft } from "lucide-react";
 import {
   HISTORY_LIMIT_MAX,
@@ -58,8 +58,8 @@ export function SettingsPanels({
             role="radiogroup"
             aria-label={t("settings.historyMode.title")}
           >
-            <button
-              type="button"
+            <Button
+              type={historyMode === "global" ? "outline" : "secondary"}
               role="radio"
               aria-checked={historyMode === "global"}
               className={`settings-choice-card${historyMode === "global" ? " is-selected" : ""}`}
@@ -70,9 +70,9 @@ export function SettingsPanels({
                 <span>{t("settings.historyMode.global")}</span>
               </div>
               <div className="settings-choice-desc">{t("settings.historyMode.globalDesc")}</div>
-            </button>
-            <button
-              type="button"
+            </Button>
+            <Button
+              type={historyMode === "per-page" ? "outline" : "secondary"}
               role="radio"
               aria-checked={historyMode === "per-page"}
               className={`settings-choice-card${historyMode === "per-page" ? " is-selected" : ""}`}
@@ -83,7 +83,7 @@ export function SettingsPanels({
                 <span>{t("settings.historyMode.perPage")}</span>
               </div>
               <div className="settings-choice-desc">{t("settings.historyMode.perPageDesc")}</div>
-            </button>
+            </Button>
           </div>
           <div className="settings-group-hint">{t("settings.historyMode.hint")}</div>
         </div>
