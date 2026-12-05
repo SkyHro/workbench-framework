@@ -6,6 +6,7 @@
 
 ```bash
 pnpm add @skyhro/workbench-core
+pnpm add -D electron vite @vitejs/plugin-react typescript   # 按实际运行端按需安装
 ```
 
 ## 导出入口
@@ -16,43 +17,101 @@ pnpm add @skyhro/workbench-core
 | `@skyhro/workbench-core/web` | 纯 Node Web 服务入口（零 Electron 依赖） |
 | `@skyhro/workbench-core/preload` | 内置 Electron 沙箱 preload 脚本（由框架自动注入） |
 | `@skyhro/workbench-core/shared` | 多语言注册、设置键注册表与公共类型 |
-| `@skyhro/workbench-core/renderer` | `WorkbenchApp`、通用页面组件与导航/外观 hooks |
+| `@skyhro/workbench-core/renderer` | `WorkbenchApp`、`PageHeader`、`ActionButton`、`desk` 与状态 hooks |
 | `@skyhro/workbench-core/style.css` | 统一主题 Token 与完整组件样式（已内置基础 UI 样式） |
 
-## 最小接入示例
+---
+
+## 完整接入示例（Web + Electron 双端）
+
+### 1. 共享后端逻辑（`src/options.ts`）
 
 ```ts
-// 1. 主进程（Electron）或纯 Node Web 服务
-import { createWorkbenchMain } from "@skyhro/workbench-core/main";
-import { createWorkbenchWebServer, type WorkbenchBaseOptions } from "@skyhro/workbench-core/web";
+import type { WorkbenchBaseOptions } from "@skyhro/workbench-core/web";
 
-const options: WorkbenchBaseOptions = {
-  migrations: (db) => { /* CREATE TABLE / PRAGMA user_version */ },
+export const baseOptions: WorkbenchBaseOptions = {
+  title: "My Workbench",
+  migrations: (db) => {
+    db.exec("CREATE TABLE IF NOT EXISTS notes (id INTEGER PRIMARY KEY, text TEXT NOT NULL)");
+  },
   registerHandlers: (ctx) => {
-    ctx.handleApp("hello", (name: string) => `Hi, ${name}`);
+    ctx.handleApp("notes:add", (text: string) => {
+      ctx.db.prepare("INSERT INTO notes (text) VALUES (?)").run(text);
+      ctx.notifyApp("notes:changed");
+      return ctx.db.prepare("SELECT id, text FROM notes ORDER BY id DESC").all();
+    });
+    ctx.handleApp("notes:list", () => {
+      return ctx.db.prepare("SELECT id, text FROM notes ORDER BY id DESC").all();
+    });
   },
 };
-
-// createWorkbenchMain({ ...options, pagePath: "./dist/ui/index.html" });
-// createWorkbenchWebServer({ ...options, uiDir: "./dist/ui", port: 4180 });
 ```
 
+### 2. 双端启动入口
+
+```ts
+// src/web.ts —— 纯 Web 模式（零 Electron 依赖）
+import path from "node:path";
+import { createWorkbenchWebServer } from "@skyhro/workbench-core/web";
+import { baseOptions } from "./options.js";
+
+const server = await createWorkbenchWebServer({
+  ...baseOptions,
+  uiDir: path.resolve("dist/ui"),
+  port: 4180,
+});
+console.log("Web Workbench ready:", server.url);
+```
+
+```ts
+// src/main.ts —— Electron 桌面端入口
+import path from "node:path";
+import { createWorkbenchMain } from "@skyhro/workbench-core/main";
+import { baseOptions } from "./options.js";
+
+createWorkbenchMain({
+  ...baseOptions,
+  pagePath: path.resolve("dist/ui/index.html"),
+});
+```
+
+### 3. 前端页面渲染（`src/App.tsx`）
+
 ```tsx
-// 2. 渲染进程
 import "@skyhro/workbench-core/style.css";
-import { WorkbenchApp, desk } from "@skyhro/workbench-core/renderer";
+import { ActionButton, PageHeader, WorkbenchApp, desk } from "@skyhro/workbench-core/renderer";
+import { useEffect, useState } from "react";
 
 export function App() {
+  const [notes, setNotes] = useState<Array<{ id: number; text: string }>>([]);
+
+  useEffect(() => {
+    void desk.invoke<typeof notes>("notes:list").then(setNotes);
+    return desk.subscribe("notes:changed", () => void desk.invoke<typeof notes>("notes:list").then(setNotes));
+  }, []);
+
   return (
     <WorkbenchApp
       config={{
-        defaultPage: "首页",
+        defaultPage: "概览",
         navItems: [
           {
             id: "work",
             label: "工作台",
             icon: () => <span>⌘</span>,
-            render: () => <button onClick={() => desk.invoke("hello", "world")}>测试</button>,
+            render: () => (
+              <div style={{ padding: 24 }}>
+                <PageHeader
+                  title="记事列表"
+                  extra={
+                    <ActionButton variant="primary" onClick={() => void desk.invoke("notes:add", `Note ${Date.now()}`)}>
+                      新增条目
+                    </ActionButton>
+                  }
+                />
+                {notes.map((n) => <div key={n.id}>{n.text}</div>)}
+              </div>
+            ),
           },
         ],
       }}
@@ -61,8 +120,21 @@ export function App() {
 }
 ```
 
-## 升级
+---
 
-```bash
-pnpm update @skyhro/workbench-core
+## 构建与启动命令
+
+```json
+{
+  "scripts": {
+    "build:ui": "vite build --outDir dist/ui",
+    "build:host": "tsc -p tsconfig.host.json",
+    "start:web": "pnpm run build:ui && node src/web.ts",
+    "start:desktop": "pnpm run build:ui && pnpm run build:host && electron dist/main.js"
+  }
+}
 ```
+
+- **启动 Web 服务**：`pnpm run start:web`（浏览器打开 `http://127.0.0.1:4180`）
+- **启动 Electron 桌面窗口**：`pnpm run start:desktop`
+- **随上游底座升级**：`pnpm update @skyhro/workbench-core`
