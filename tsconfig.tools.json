@@ -1,21 +1,23 @@
 {
-  "extends": "./packages/desktop/tsconfig.json",
   "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023", "DOM", "DOM.Iterable", "DOM.AsyncIterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
     "allowImportingTsExtensions": true,
     "resolveJsonModule": true,
-    "types": [
-      "node"
-    ]
+    "types": ["node"]
   },
   "include": [
     "scripts",
     "packages/market",
     "packages/core/scripts",
     "packages/core/tests",
-    "packages/desktop/scripts",
-    "packages/desktop/vite.config.mts",
     "tests",
-    "packages/desktop/tests",
     "packages/plugin-sdk/tests",
     "packages/plugin-contract/tests"
   ]

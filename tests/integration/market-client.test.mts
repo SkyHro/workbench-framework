@@ -97,3 +97,23 @@ test("独立作者上架、只读发现、按需安装、发布冲突、更新�
     assert.equal((await fetch(restarted.url + theme.id + "-" + theme.version + ".json")).status, 200);
   } finally { await stop(restarted.server); }
 });
+
+test("内置官方目录全量插件可从 @skyhro/workbench-market 拉取并按需校验安装", async (t) => {
+  const builtin = await serve();
+  const prevUrl = process.env.WORKBENCH_MARKET_URL;
+  process.env.WORKBENCH_MARKET_URL = builtin.url;
+  const db = new DatabaseSync(":memory:");
+  t.after(async () => {
+    if (prevUrl) process.env.WORKBENCH_MARKET_URL = prevUrl;
+    else delete process.env.WORKBENCH_MARKET_URL;
+    if (builtin.server.listening) await new Promise<void>((r, j) => builtin.server.close((e) => e ? j(e) : r()));
+    db.close();
+  });
+  const registry = new PluginRegistry(db, "0.1.0");
+  const rows = await registry.refreshMarket();
+  const compatible = rows.filter((row) => row.available && row.compatible);
+  assert.ok(compatible.length >= 3);
+  for (const row of compatible) {
+    await registry.change(row.manifest.id, "install");
+  }
+});

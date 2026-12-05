@@ -20,4 +20,5 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
-      - run: pnpm --filter @skyhro/workbench-desktop run verify:release
+      - run: pnpm --filter @skyhro/workbench-market build
+      - run: pnpm run release:npm:dry -- --skip-checks
