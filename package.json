@@ -7,6 +7,8 @@
     "test": "pnpm run typecheck && pnpm -r --if-present test && node --test scripts/tests/*.test.mts tests/integration/*.test.mts",
     "typecheck": "node scripts/check-file-lines.mts && pnpm run build:sources && pnpm --filter @skyhro/workbench-core typecheck && tsc -p tsconfig.tools.json",
     "build:sources": "pnpm --filter @skyhro/workbench-plugin-sdk build && pnpm --filter @skyhro/workbench-plugin-contract build && pnpm --filter @skyhro/workbench-core build && pnpm --filter @skyhro/workbench-plugin-sdk build:examples",
+    "start:web": "pnpm --filter workbench-app-example start:web",
+    "start:desktop": "pnpm --filter workbench-app-example start:desktop",
     "release:npm": "node scripts/release-npm.mts",
     "release:npm:dry": "node scripts/release-npm.mts --dry-run",
     "prepare": "pnpm run build:sources"

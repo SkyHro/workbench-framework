@@ -18,7 +18,7 @@ async function checkDirectory(directory: string, failures: string[]): Promise<nu
     const file = path.join(directory, entry.name);
     const relative = path.relative(rootDir, file).split(path.sep).join("/");
     if (entry.isDirectory()) {
-      if (relative.startsWith("packages/") && entry.name === "dist") continue;
+      if ((relative.startsWith("packages/") || relative.startsWith("examples/")) && entry.name === "dist") continue;
       if (entry.name === ".git" || entry.name === "node_modules") continue;
       if (directory === rootDir && generatedRoots.has(entry.name)) continue;
       count += await checkDirectory(file, failures);
