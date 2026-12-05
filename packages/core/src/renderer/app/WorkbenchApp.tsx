@@ -1,5 +1,5 @@
 import { Alert, Button, ConfigProvider, Empty, Space, Spin, Typography } from "@arco-design/web-react";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Component, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { I18nextProvider } from "react-i18next";
 import { PageHeader } from "../components/PageHeader";
 import { loadCatalog, useCatalog } from "../features/plugins/catalog-store";
@@ -24,6 +24,27 @@ function nav(page: Page) {
   guardNavigation(() => {
     useNavigationStore.getState().navigate(page);
   });
+}
+
+class StageErrorBoundary extends Component<{ resetKey: string; children: ReactNode }, { error: Error | null }> {
+  state: { error: Error | null } = { error: null };
+  static getDerivedStateFromError(error: Error) { return { error }; }
+  componentDidUpdate(prevProps: { resetKey: string }) {
+    if (prevProps.resetKey !== this.props.resetKey && this.state.error) this.setState({ error: null });
+  }
+  render() {
+    if (!this.state.error) return this.props.children;
+    return (
+      <div className="page-layout">
+        <main>
+          <Empty description={this.state.error.message || "页面渲染出错"} />
+          <div style={{ display: "flex", justifyContent: "center", marginTop: 12 }}>
+            <Button type="primary" onClick={() => this.setState({ error: null })}>重试</Button>
+          </div>
+        </main>
+      </div>
+    );
+  }
 }
 
 export function WorkbenchApp({ config }: { config: WorkbenchAppConfig }) {
@@ -153,7 +174,7 @@ export function WorkbenchApp({ config }: { config: WorkbenchAppConfig }) {
             <div className="arco-layout-content workbench-surface">
               <div className="workbench-surface-drag" aria-hidden="true" />
               <div ref={scrollRef} className="workbench-scroll-body" onScroll={(e) => setScrollTop(scrollViewKey, e.currentTarget.scrollTop)}>
-                {workspace}
+                <StageErrorBoundary resetKey={scrollViewKey}>{workspace}</StageErrorBoundary>
               </div>
               <SupportEvents />
             </div>

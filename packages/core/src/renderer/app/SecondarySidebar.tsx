@@ -1,5 +1,6 @@
 import { Badge, Button, Menu, Typography } from "@arco-design/web-react";
 import { Search } from "lucide-react";
+import { useEffect, useReducer } from "react";
 import { useCatalog } from "../features/plugins/catalog-store";
 import { useSupport } from "../features/support/state";
 import { ActionTooltip } from "./ActionTooltip";
@@ -17,6 +18,7 @@ interface SecondaryItem {
 
 export function SecondarySidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
   const t = useT();
+  const [, forceUpdate] = useReducer((n: number) => n + 1, 0);
   const page = useNavigationStore((state) => state.page);
   const marketTab = useNavigationStore((state) => state.marketTab);
   const supportTab = useNavigationStore((state) => state.supportTab);
@@ -27,9 +29,20 @@ export function SecondarySidebar({ onOpenSearch }: { onOpenSearch: () => void })
   const plugins = useCatalog((state) => state.plugins);
   const notices = useSupport((state) => state.notices);
   const reports = useSupport((state) => state.reports);
+  const config = getAppConfig();
+
+  useEffect(() => {
+    const unsubs: Array<() => void> = [];
+    for (const navItem of config?.navItems ?? []) {
+      for (const sub of navItem.subpages ?? []) {
+        if (sub.subscribe) unsubs.push(sub.subscribe(() => forceUpdate()));
+      }
+    }
+    return () => { for (const off of unsubs) off(); };
+  }, [config]);
 
   const section = primarySectionOf(page);
-  const appNav = getAppConfig()?.navItems.find(
+  const appNav = config?.navItems.find(
     (item) => item.id === section || item.id === page || item.defaultPage === page || item.subpages?.some((sub) => sub.id === page),
   );
   let sectionLabel = section;
@@ -100,11 +113,17 @@ export function SecondarySidebar({ onOpenSearch }: { onOpenSearch: () => void })
             <span className="secondary-item-row">
               <span>{item.label}</span>
               {item.count !== undefined && (
-                <Badge
-                  count={item.count}
-                  maxCount={999}
-                  className={`secondary-item-count${item.key === activeKey ? " is-active" : ""}`}
-                />
+                <span className="subpage-count" aria-hidden="true">
+                  <Badge
+                    count={item.count}
+                    maxCount={999}
+                    dotStyle={{
+                      backgroundColor: item.key === activeKey ? "rgb(var(--primary-6))" : "var(--color-fill-3)",
+                      color: item.key === activeKey ? "var(--primary-ink, #fff)" : "var(--color-text-2)",
+                      boxShadow: "none",
+                    }}
+                  />
+                </span>
               )}
             </span>
           </Menu.Item>

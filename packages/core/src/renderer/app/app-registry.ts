@@ -5,6 +5,7 @@ export interface AppSubpage {
   id: string;
   label: string;
   count?: () => number;
+  subscribe?: (listener: () => void) => () => void;
 }
 
 export interface AppRenderContext {

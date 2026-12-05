@@ -27,7 +27,7 @@ const appConfig: WorkbenchAppConfig = {
       defaultPage: "工作区概览",
       subpages: [
         { id: "工作区概览", label: "app.nav.overview" },
-        { id: "示例列表", label: "app.nav.items", count: () => useWorkspace((s) => s.items.length) },
+        { id: "示例列表", label: "app.nav.items", count: () => useWorkspace.getState().items.length, subscribe: (fn) => useWorkspace.subscribe(fn) },
       ],
       render: ({ page, nav }) => (
         <WorkspacePage page={page === "示例列表" ? "示例列表" : "工作区概览"} nav={nav} notices={null} />
