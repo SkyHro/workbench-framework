@@ -1,61 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="play" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="Skill 工作台">
-  <title>Skill 工作台</title>
-  <desc>墨蓝色入口连接琥珀色优化节点，靛蓝色是当前路径，绿色是采纳建议后的路径。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="Workbench">
+  <title>Workbench</title>
+  <desc>三栏模块化工作台与可插拔扩展模块标志</desc>
   <defs>
-    <linearGradient id="sw-paper" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
-      <stop stop-color="#f2f5f7"/>
-      <stop offset=".3" stop-color="#fafbfc"/>
-      <stop offset=".68" stop-color="#ffffff"/>
+    <linearGradient id="wb-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#eef2f7"/>
     </linearGradient>
-    <linearGradient id="sw-rim" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="wb-rim" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
-      <stop offset="0.35" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="1" stop-color="#0f172a" stop-opacity="0.06"/>
+      <stop offset="0.4" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0f172a" stop-opacity="0.08"/>
     </linearGradient>
-    <linearGradient id="sw-amber" x2="1" y2=".8">
-      <stop stop-color="#ffae22"/>
-      <stop offset=".55" stop-color="#ffa51e"/>
-      <stop offset="1" stop-color="#f9a01d"/>
+    <linearGradient id="wb-rail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e293b"/>
+      <stop offset="1" stop-color="#0f172a"/>
     </linearGradient>
-    <filter id="sw-shadow" x="-12%" y="-10%" width="124%" height="128%">
-      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0a192f" flood-opacity="0.16"/>
-      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0a192f" flood-opacity="0.08"/>
+    <linearGradient id="wb-plugin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="0.45" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#4f46e5"/>
+    </linearGradient>
+    <filter id="wb-shadow" x="-12%" y="-10%" width="124%" height="128%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0f172a" flood-opacity="0.16"/>
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
     </filter>
-    <path id="sw-squircle" d="M 348.00 100.00 L 676.00 100.00 C 747.80 100.00 783.11 100.00 822.77 120.21 A 185.40 185.40 0 0 1 903.79 201.23 C 924.00 240.89 924.00 276.20 924.00 348.00 L 924.00 676.00 C 924.00 747.80 924.00 783.11 903.79 822.77 A 185.40 185.40 0 0 1 822.77 903.79 C 783.11 924.00 747.80 924.00 676.00 924.00 L 348.00 924.00 C 276.20 924.00 240.89 924.00 201.23 903.79 A 185.40 185.40 0 0 1 120.21 822.77 C 100.00 783.11 100.00 747.80 100.00 676.00 L 100.00 348.00 C 100.00 276.20 100.00 240.89 120.21 201.23 A 185.40 185.40 0 0 1 201.23 120.21 C 240.89 100.00 276.20 100.00 348.00 100.00 Z"/>
-    <path id="sw-inlet-shape" d="M173 487H487V540H173A26.5 26.5 0 0 1 173 487Z"/>
-    <path id="sw-current-shape" d="M488 475C536 529 604 611 649 658C672 681 698 694 730 694H850A27 27 0 0 1 850 748H730C680 748 638 734 601 694C555 642 515 577 482 549Z"/>
-    <path id="sw-improved-shape" d="M481 486C528 431 568 365 618 322C651 294 685 281 730 281H849A26 26 0 0 1 849 333H730C695 333 670 344 646 367C610 404 570 458 529 510Z"/>
+    <filter id="wb-tile-shadow" x="-18%" y="-14%" width="136%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#1d4ed8" flood-opacity="0.28"/>
+    </filter>
+    <path id="wb-squircle" d="M 348.00 100.00 L 676.00 100.00 C 747.80 100.00 783.11 100.00 822.77 120.21 A 185.40 185.40 0 0 1 903.79 201.23 C 924.00 240.89 924.00 276.20 924.00 348.00 L 924.00 676.00 C 924.00 747.80 924.00 783.11 903.79 822.77 A 185.40 185.40 0 0 1 822.77 903.79 C 783.11 924.00 747.80 924.00 676.00 924.00 L 348.00 924.00 C 276.20 924.00 240.89 924.00 201.23 903.79 A 185.40 185.40 0 0 1 120.21 822.77 C 100.00 783.11 100.00 747.80 100.00 676.00 L 100.00 348.00 C 100.00 276.20 100.00 240.89 120.21 201.23 A 185.40 185.40 0 0 1 201.23 120.21 C 240.89 100.00 276.20 100.00 348.00 100.00 Z"/>
+    <clipPath id="wb-frame-clip">
+      <rect x="232" y="256" width="528" height="512" rx="76"/>
+    </clipPath>
   </defs>
-  <style>
-    @media (prefers-reduced-motion: no-preference) {
-      :is(#play:target, .brand-playing) .sw-path {
-        animation: sw-reveal 400ms ease-out backwards;
-      }
-      :is(#play:target, .brand-playing) .sw-current { animation-delay: 420ms; }
-      :is(#play:target, .brand-playing) .sw-node { animation: sw-light 300ms ease-out 840ms backwards; }
-      :is(#play:target, .brand-playing) .sw-improved { animation-delay: 1160ms; }
-    }
-    @keyframes sw-reveal { from { clip-path: inset(0 100% 0 0) fill-box; } to { clip-path: inset(0) fill-box; } }
-    @keyframes sw-light { from { opacity: 0; } to { opacity: 1; } }
-  </style>
-  <g filter="url(#sw-shadow)">
-    <use href="#sw-squircle" fill="url(#sw-paper)"/>
+  <g filter="url(#wb-shadow)">
+    <use href="#wb-squircle" fill="url(#wb-bg)"/>
   </g>
-  <use href="#sw-squircle" fill="url(#sw-rim)" stroke="#0f172a" stroke-opacity="0.09" stroke-width="2"/>
-  <g transform="translate(512 512) scale(0.78) translate(-512 -514)">
-    <g fill="#e3e9ec">
-      <use href="#sw-inlet-shape"/>
-      <use href="#sw-current-shape"/>
-      <use href="#sw-improved-shape"/>
-    </g>
-    <g class="sw-path sw-inlet"><use href="#sw-inlet-shape" fill="#07316b"/></g>
-    <use class="sw-path sw-current" href="#sw-current-shape" fill="#515fb7"/>
-    <use class="sw-path sw-improved" href="#sw-improved-shape" fill="#13af88"/>
-    <circle cx="487.5" cy="516.5" r="80" fill="#082f68"/>
-    <circle cx="487.5" cy="516.5" r="68" fill="#e3e9ec"/>
-    <g class="sw-node">
-      <circle cx="487.5" cy="516.5" r="68" fill="url(#sw-amber)"/>
-      <path d="M438 490C444 477 457 465 472 461C480 458 486 461 487 467C489 473 485 477 480 479C464 484 458 491 450 500C445 505 438 503 436 499C435 496 436 493 438 490Z" fill="#ffe978"/>
-    </g>
+  <use href="#wb-squircle" fill="url(#wb-rim)" stroke="#0f172a" stroke-opacity="0.09" stroke-width="2"/>
+  <g clip-path="url(#wb-frame-clip)">
+    <rect x="232" y="256" width="528" height="512" fill="#e2e8f0"/>
+    <rect x="344" y="256" width="144" height="512" fill="#edf2f7"/>
+    <rect x="488" y="256" width="272" height="512" fill="#f8fafc"/>
+    <rect x="232" y="256" width="112" height="512" fill="url(#wb-rail)"/>
+    <rect x="266" y="318" width="44" height="44" rx="14" fill="#38bdf8"/>
+    <rect x="266" y="390" width="44" height="44" rx="14" fill="#ffffff" fill-opacity="0.22"/>
+    <rect x="266" y="462" width="44" height="44" rx="14" fill="#ffffff" fill-opacity="0.14"/>
+    <circle cx="288" cy="692" r="20" fill="#ffffff" fill-opacity="0.24"/>
+    <rect x="374" y="328" width="84" height="24" rx="12" fill="#94a3b8" fill-opacity="0.65"/>
+    <rect x="374" y="380" width="66" height="20" rx="10" fill="#94a3b8" fill-opacity="0.4"/>
+    <rect x="374" y="424" width="74" height="20" rx="10" fill="#94a3b8" fill-opacity="0.4"/>
+    <rect x="526" y="564" width="192" height="32" rx="16" fill="#cbd5e1"/>
+    <rect x="526" y="622" width="136" height="26" rx="13" fill="#e2e8f0"/>
+  </g>
+  <rect x="232" y="256" width="528" height="512" rx="76" fill="none" stroke="#0f172a" stroke-opacity="0.12" stroke-width="4"/>
+  <g filter="url(#wb-tile-shadow)">
+    <rect x="560" y="216" width="236" height="236" rx="56" fill="url(#wb-plugin)"/>
+    <rect x="562" y="218" width="232" height="232" rx="54" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/>
+    <rect x="618" y="274" width="52" height="52" rx="16" fill="#ffffff"/>
+    <rect x="686" y="274" width="52" height="52" rx="16" fill="#ffffff" fill-opacity="0.72"/>
+    <rect x="618" y="342" width="52" height="52" rx="16" fill="#ffffff" fill-opacity="0.72"/>
+    <rect x="686" y="342" width="52" height="52" rx="26" fill="#fbbf24"/>
   </g>
 </svg>
