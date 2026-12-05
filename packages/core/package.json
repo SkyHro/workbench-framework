@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "description": "Core Electron + React + Arco Design workbench shell and plugin runtime",
   "license": "MIT",
+  "repository": "github:SkyHro/workbench-framework",
+  "publishConfig": {
+    "access": "public"
+  },
   "exports": {
     "./shared": {
       "types": "./dist/esm/shared/index.d.ts",
@@ -30,6 +34,7 @@
   ],
   "scripts": {
     "build": "node scripts/build.mts",
+    "prepack": "pnpm run build",
     "typecheck": "tsc -p tsconfig.cjs.json --noEmit && tsc -p tsconfig.esm.json --noEmit",
     "test": "pnpm run build && node --test tests/*.test.mts"
   },

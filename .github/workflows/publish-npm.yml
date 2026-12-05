@@ -1,0 +1,75 @@
+name: Publish Packages to npm
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - packages/core/**
+      - packages/plugin-contract/**
+      - packages/plugin-sdk/**
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version bump kind
+        required: true
+        default: patch
+        type: choice
+        options: [patch, minor, major]
+      packages:
+        description: Packages to publish
+        required: true
+        default: all
+        type: choice
+        options: [all, core, sdk]
+      dry_run:
+        description: Dry run only (pack without publishing)
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 8.15.9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+
+      - name: Check NPM_TOKEN
+        id: auth
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: echo "configured=$([ -n "$NPM_TOKEN" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+      - name: Auto-bump and publish to npm
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) || steps.auth.outputs.configured == 'true' }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          args="--from-registry --skip-checks --bump ${{ inputs.bump || 'patch' }} --packages ${{ inputs.packages || 'all' }}"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            args="$args --dry-run"
+          fi
+          node scripts/release-npm.mts $args
+
+      - name: Commit bumped versions
+        if: ${{ steps.auth.outputs.configured == 'true' && inputs.dry_run != true }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add packages/core/package.json packages/plugin-contract/package.json packages/plugin-sdk/package.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(release): bump published package versions [skip ci]"
+            git push
+          fi

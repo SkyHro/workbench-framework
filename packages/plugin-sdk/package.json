@@ -2,8 +2,16 @@
   "name": "@skyhro/workbench-plugin-sdk",
   "version": "2.1.0",
   "license": "MIT",
-  "keywords": ["workbench", "plugin-sdk", "electron", "extensions"],
+  "keywords": [
+    "workbench",
+    "plugin-sdk",
+    "electron",
+    "extensions"
+  ],
   "repository": "github:SkyHro/workbench-framework",
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "exports": {
     ".": {

@@ -1,7 +1,16 @@
 {
   "name": "@skyhro/workbench-plugin-contract",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
+  "description": "Shared plugin manifest contract, semver comparator, and built-in catalog",
+  "license": "MIT",
+  "repository": "github:SkyHro/workbench-framework",
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "assets/catalog.json"
+  ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -15,6 +24,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "prepack": "pnpm run build",
     "test": "pnpm run build && node --test tests/*.test.mts"
   },
   "dependencies": {
