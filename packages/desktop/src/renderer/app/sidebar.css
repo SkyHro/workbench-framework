@@ -24,7 +24,7 @@
 }
 .workbench-shell {
   --sidebar-expanded-width: 304px;
-  --page-max-width: 1040px;
+  --page-max-width: 1080px;
   --chrome-safe-inset: 0px;
 }
 .workbench-shell.is-collapsed {

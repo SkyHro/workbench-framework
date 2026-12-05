@@ -4,12 +4,11 @@
   min-width: 0;
   flex: 1;
   min-height: 100%;
-  --page-max-width: 1080px;
   --page-pad-x: clamp(24px, 4vw, 44px);
 }
 .page-layout > main {
   width: 100%;
-  max-width: var(--page-max-width);
+  max-width: var(--page-max-width, 1080px);
   margin: 0 auto;
   padding: 24px var(--page-pad-x) 52px;
   min-width: 0;
@@ -29,7 +28,7 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px 12px;
-  min-height: 32px;
+  min-height: 36px;
 }
 .page-header-extra {
   display: flex;

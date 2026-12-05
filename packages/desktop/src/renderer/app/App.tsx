@@ -30,6 +30,10 @@ function nav(page: Page) {
 
 export function App() {
   const page = useNavigationStore((state) => state.page);
+  const selected = useNavigationStore((state) => state.selected);
+  const marketTab = useNavigationStore((state) => state.marketTab);
+  const marketDetail = useNavigationStore((state) => state.marketDetail);
+  const supportTab = useNavigationStore((state) => state.supportTab);
   const extensionPageKey = useNavigationStore((state) => state.extensionPageKey);
   const historyState = useNavigationStore((state) => state.historyState);
   const goBack = useNavigationStore((state) => state.goBack);
@@ -46,6 +50,7 @@ export function App() {
   const { arcoLocale } = useLocaleEffects();
 
   const bucketKey = primaryBucketKeyOf(page, extensionPageKey);
+  const scrollViewKey = `${bucketKey}::${page}::${marketTab}::${marketDetail}::${selected}::${supportTab}`;
   const canToggleSecondary = hasSecondaryMenu(page);
   const secondaryExpanded = canToggleSecondary && !fold;
   const canBack = canGoBackInPage({ historyState, page, extensionPageKey });
@@ -56,9 +61,9 @@ export function App() {
   }, []);
 
   useLayoutEffect(() => {
-    const savedTop = useNavigationStore.getState().scrollTops[bucketKey] ?? 0;
+    const savedTop = useNavigationStore.getState().scrollTops[scrollViewKey] ?? 0;
     if (scrollRef.current) scrollRef.current.scrollTop = savedTop;
-  }, [bucketKey]);
+  }, [scrollViewKey]);
 
   useEffect(() => {
     if (workspaceError) reportError("workspace.load", workspaceError);
@@ -165,7 +170,7 @@ export function App() {
               <div
                 ref={scrollRef}
                 className="workbench-scroll-body"
-                onScroll={(e) => setScrollTop(bucketKey, e.currentTarget.scrollTop)}
+                onScroll={(e) => setScrollTop(scrollViewKey, e.currentTarget.scrollTop)}
               >
                 {workspace}
               </div>

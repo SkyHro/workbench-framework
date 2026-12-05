@@ -6,7 +6,7 @@
 }
 .workbench-secondary-sidebar {
   flex: 1;
-  min-width: 0;
+  min-width: 249px;
   display: flex;
   flex-direction: column;
   padding: 2px 10px 12px 10px;
@@ -117,6 +117,7 @@
   flex-direction: column;
   overflow-y: auto;
   overflow-x: hidden;
+  scrollbar-gutter: stable;
 }
 
 .quick-search-body {

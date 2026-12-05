@@ -27,11 +27,13 @@ export function ExtensionPage({ targetKey }: { targetKey: string | null }) {
             )
           }
         />
-        {listing && contribution ? (
-          <PluginOutlet slot="workbench.page" plugins={[listing]} />
-        ) : (
-          <Empty description={t("plugins.extPage.missing")} />
-        )}
+        <div className="subpage-panel" role="region" aria-label={contribution?.title ?? t("plugins.extPage.fallbackTitle")}>
+          {listing && contribution ? (
+            <PluginOutlet slot="workbench.page" plugins={[listing]} />
+          ) : (
+            <Empty description={t("plugins.extPage.missing")} />
+          )}
+        </div>
       </main>
     </div>
   );
