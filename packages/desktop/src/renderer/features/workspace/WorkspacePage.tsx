@@ -154,6 +154,7 @@ export function WorkspacePage({
             render={(item) => (
               <List.Item
                 key={item.id}
+                className="workspace-item-row"
                 actions={[
                   <Popconfirm
                     key="del"
@@ -167,7 +168,7 @@ export function WorkspacePage({
                 <Button
                   type="text"
                   long
-                  style={{ height: "auto", padding: "6px 4px", textAlign: "left", justifyContent: "space-between" }}
+                  className="workspace-item-btn"
                   onClick={() => guardNavigation(() => setSelected(item.id))}
                 >
                   <Space direction="vertical" size={4} style={{ alignItems: "flex-start" }}>

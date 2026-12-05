@@ -1,0 +1,66 @@
+.settings-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+  gap: 8px;
+}
+.settings-theme-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--color-border-2, var(--edge));
+  background: var(--surface-card, var(--color-bg-3));
+  color: var(--color-text-1, var(--ink));
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+.settings-theme-chip:hover:not(:disabled) {
+  border-color: rgb(var(--primary-5));
+  background: var(--color-fill-1);
+}
+.settings-theme-chip.is-selected {
+  border-color: rgb(var(--primary-6));
+  background: color-mix(in srgb, rgb(var(--primary-6)) 8%, var(--surface-card, var(--color-bg-3)));
+  font-weight: 500;
+}
+.settings-theme-chip:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.settings-theme-dots {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+.settings-theme-dots i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.25);
+}
+.settings-theme-dots i + i {
+  margin-left: -4px;
+}
+.settings-theme-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+.settings-theme-install-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border-1, var(--edge));
+  background: var(--surface-card, var(--color-bg-3));
+}

@@ -6,7 +6,9 @@ import {
   type HistoryMode,
   type WorkbenchSettingSectionId,
 } from "../../shared/workbench-settings";
+import type { Listing } from "../../main/plugins";
 import { Select } from "../components/Select";
+import { SettingsThemePicker } from "./SettingsThemePicker";
 import { useT } from "./i18n";
 import type { LocaleOption } from "./useLocaleEffects";
 
@@ -18,6 +20,8 @@ interface SettingsPanelsProps {
   fold: boolean;
   localeValue: string;
   localeOptions: LocaleOption[];
+  plugins: Listing[];
+  onCloseModal: () => void;
   onHistoryModeChange: (mode: HistoryMode) => void;
   onDraftLimitChange: (value: number) => void;
   onCommitLimit: (raw: number | undefined) => void;
@@ -34,6 +38,8 @@ export function SettingsPanels({
   fold,
   localeValue,
   localeOptions,
+  plugins,
+  onCloseModal,
   onHistoryModeChange,
   onDraftLimitChange,
   onCommitLimit,
@@ -119,39 +125,43 @@ export function SettingsPanels({
   }
 
   return (
-    <div className="settings-group">
-      <div className="settings-group-title">{t("settings.appearance.groupTitle")}</div>
-      <div className="settings-card-list">
-        <div className="settings-row">
-          <div className="settings-row-info">
-            <div className="settings-row-label">{t("settings.dark.title")}</div>
-            <div className="settings-row-desc">{t("settings.dark.desc")}</div>
+    <div className="stack-16">
+      <div className="settings-group">
+        <div className="settings-group-title">{t("settings.appearance.groupTitle")}</div>
+        <div className="settings-card-list">
+          <div className="settings-row">
+            <div className="settings-row-info">
+              <div className="settings-row-label">{t("settings.dark.title")}</div>
+              <div className="settings-row-desc">{t("settings.dark.desc")}</div>
+            </div>
+            <Switch aria-label={t("settings.dark.title")} checked={dark} onChange={onDarkChange} />
           </div>
-          <Switch aria-label={t("settings.dark.title")} checked={dark} onChange={onDarkChange} />
+          <div className="settings-row">
+            <div className="settings-row-info">
+              <div className="settings-row-label">{t("settings.fold.title")}</div>
+              <div className="settings-row-desc">{t("settings.fold.desc")}</div>
+            </div>
+            <Switch aria-label={t("settings.fold.title")} checked={fold} onChange={onFoldChange} />
+          </div>
+          <div className="settings-row">
+            <div className="settings-row-info">
+              <div className="settings-row-label">{t("settings.locale.title")}</div>
+              <div className="settings-row-desc">{t("settings.locale.desc")}</div>
+            </div>
+            <div style={{ minWidth: 220 }}>
+              <Select
+                aria-label={t("settings.locale.title")}
+                value={localeValue}
+                options={localeOptions}
+                onChange={onLocaleChange}
+              />
+            </div>
+          </div>
         </div>
-        <div className="settings-row">
-          <div className="settings-row-info">
-            <div className="settings-row-label">{t("settings.fold.title")}</div>
-            <div className="settings-row-desc">{t("settings.fold.desc")}</div>
-          </div>
-          <Switch aria-label={t("settings.fold.title")} checked={fold} onChange={onFoldChange} />
-        </div>
-        <div className="settings-row">
-          <div className="settings-row-info">
-            <div className="settings-row-label">{t("settings.locale.title")}</div>
-            <div className="settings-row-desc">{t("settings.locale.desc")}</div>
-          </div>
-          <div style={{ minWidth: 220 }}>
-            <Select
-              aria-label={t("settings.locale.title")}
-              value={localeValue}
-              options={localeOptions}
-              onChange={onLocaleChange}
-            />
-          </div>
-        </div>
+        <div className="settings-group-hint">{t("settings.locale.hint")}</div>
       </div>
-      <div className="settings-group-hint">{t("settings.locale.hint")}</div>
+
+      <SettingsThemePicker plugins={plugins} onCloseModal={onCloseModal} />
     </div>
   );
 }

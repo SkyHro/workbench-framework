@@ -10,14 +10,24 @@
   background: var(--surface-card, var(--color-bg-3));
   box-shadow: var(--shadow-card);
 }
+:root:not([data-sketch]) .arco-card-small > .arco-card-header {
+  padding: 12px 20px;
+}
+:root:not([data-sketch]) .arco-card-small > .arco-card-body {
+  padding: 16px 20px;
+}
+:root:not([data-sketch]) .arco-card:not(.arco-card-small) > .arco-card-body {
+  padding: 20px 24px;
+}
 :root:not([data-sketch]) .arco-card-header {
   border-bottom-color: var(--color-border-1);
 }
 :root:not([data-sketch]) .arco-list:not(.arco-list-no-border) {
   border: 0;
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--surface-card, var(--color-bg-3));
   box-shadow: var(--shadow-card);
+  overflow: hidden;
 }
 :root:not([data-sketch]) .arco-list:not(.arco-list-no-border) > .arco-list-content > .arco-list-item:not(:last-child),
 :root:not([data-sketch]) .arco-list-header {

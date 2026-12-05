@@ -4,23 +4,24 @@
   min-width: 0;
   flex: 1;
   min-height: 100%;
-  --page-max-width: 1040px;
+  --page-max-width: 1080px;
+  --page-pad-x: clamp(24px, 4vw, 44px);
 }
 .page-layout > main {
   width: 100%;
   max-width: var(--page-max-width);
   margin: 0 auto;
-  padding: 20px 28px 48px;
+  padding: 24px var(--page-pad-x) 52px;
   min-width: 0;
   flex: 1;
 }
 .page-layout > main > header,
 .page-layout > main > .subpage-panel > header,
 .subpage-title-bar {
-  padding-inline-start: max(0px, calc(var(--chrome-safe-inset, 0px) - 28px));
+  padding-inline-start: max(0px, calc(var(--chrome-safe-inset, 0px) - var(--page-pad-x)));
 }
 .subpage-title-bar {
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 .page-header {
   display: flex;
@@ -39,7 +40,7 @@
 .subpage-panel {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
   min-width: 0;
 }
 .page-title {

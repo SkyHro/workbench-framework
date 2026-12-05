@@ -6,12 +6,12 @@ import { hasPluginUpdate } from "../../../main/plugins/listing";
 import { desk } from "../../app/bridge";
 import { useT } from "../../app/i18n";
 import { ActionBar, ActionButton } from "../../components/ActionBar";
-import { Select } from "../../components/Select";
 import { reportError } from "../support/error-reporter";
 import { updateCatalog } from "./catalog-store";
 import { PluginConfigSection } from "./PluginConfigSection";
 import { category, Swatch } from "./PluginIdentity";
 import { PluginLocaleCard } from "./PluginLocaleCard";
+import { ThemePaletteCard } from "./ThemePaletteCard";
 
 interface DetailProps {
   current: Listing;
@@ -173,34 +173,19 @@ export function PluginDetails({
         />
       )}
       {colors && (
-        <Card title={t("plugins.details.swatchesTitle")} size="small">
-          <div className="stack-10">
-            {colors.variants && (
-              <label style={{ display: "grid", gap: 6, maxWidth: 260 }}>
-                <span>{t("plugins.details.paletteScheme")}</span>
-                <Select
-                  disabled={busy || (!preview && !current.installedCompatible)}
-                  value={colors.selected ?? colors.variants[0]?.name ?? ""}
-                  options={colors.variants.map((v) => ({ value: v.name, label: v.name }))}
-                  onChange={(nextValue) => {
-                    const choice = colors.variants?.find((v) => v.name === nextValue);
-                    if (!choice) return;
-                    if (preview?.kind === "appearance.theme") onPreview({ ...colors, light: choice.light, dark: choice.dark, selected: choice.name });
-                    else void change("select", choice.name);
-                  }}
-                />
-              </label>
-            )}
-            {(["light", "dark"] as const).map((mode) => (
-              <div className="swatches" key={mode}>
-                <span>{mode === "light" ? t("plugins.details.light") : t("plugins.details.dark")}</span>
-                {Object.entries(colors[mode]).map(([name, color]) => (
-                  <i key={name} title={name + " " + color} style={{ backgroundColor: color }} />
-                ))}
-              </div>
-            ))}
-          </div>
-        </Card>
+        <ThemePaletteCard
+          colors={colors}
+          disabled={busy || (!preview && !current.installedCompatible)}
+          onSelectVariant={(nextValue) => {
+            const choice = colors.variants?.find((v) => v.name === nextValue);
+            if (!choice) return;
+            if (preview?.kind === "appearance.theme") {
+              onPreview({ ...colors, light: choice.light, dark: choice.dark, selected: choice.name });
+            } else {
+              void change(enabled ? "select" : "enable", choice.name);
+            }
+          }}
+        />
       )}
     </div>
   );

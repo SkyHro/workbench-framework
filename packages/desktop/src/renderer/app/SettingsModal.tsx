@@ -183,6 +183,8 @@ export function SettingsModal({ visible, onClose }: SettingsModalProps) {
             fold={fold}
             localeValue={localeValue}
             localeOptions={localeOptions}
+            plugins={plugins}
+            onCloseModal={onClose}
             onHistoryModeChange={setHistoryMode}
             onDraftLimitChange={handleDraftLimitChange}
             onCommitLimit={commitLimit}
