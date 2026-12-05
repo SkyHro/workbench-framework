@@ -46,12 +46,14 @@
     "i18next": "^27.2.7",
     "lucide-react": "^0.468.0",
     "quickjs-emscripten-core": "^0.32.0",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
     "react-i18next": "^18.0.3",
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1",
     "zustand": "^5.1.0"
+  },
+  "peerDependencies": {
+    "react": ">=19.0.0",
+    "react-dom": ">=19.0.0"
   },
   "devDependencies": {
     "@types/node": "^24.19.2",
@@ -60,6 +62,8 @@
     "@skyhro/workbench-market": "workspace:*",
     "electron": "45.4.1",
     "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "typescript": "~5.9.3"
   }
 }

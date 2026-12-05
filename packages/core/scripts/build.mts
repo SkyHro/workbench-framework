@@ -1,22 +1,9 @@
 import { execFileSync } from "node:child_process";
-import { cp, mkdir, readdir, rm, writeFile } from "node:fs/promises";
+import { rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { buildSync } from "esbuild";
 
 const pkgRoot = path.resolve(import.meta.dirname, "..");
-
-async function copyCssFiles(srcDir: string, outDir: string) {
-  for (const entry of await readdir(srcDir, { withFileTypes: true })) {
-    const srcPath = path.join(srcDir, entry.name);
-    const dstPath = path.join(outDir, entry.name);
-    if (entry.isDirectory()) {
-      await copyCssFiles(srcPath, dstPath);
-    } else if (entry.isFile() && entry.name.endsWith(".css")) {
-      await mkdir(path.dirname(dstPath), { recursive: true });
-      await cp(srcPath, dstPath);
-    }
-  }
-}
 
 async function build() {
   const tscBin = path.resolve(pkgRoot, "node_modules/.bin/tsc");
@@ -35,8 +22,19 @@ async function build() {
     external: ["electron"],
   });
 
+  // Bundle Arco Design + Workbench styles into a single CSS entrypoint so consumers only import @skyhro/workbench-core/style.css.
+  buildSync({
+    stdin: {
+      contents: '@import "@arco-design/web-react/dist/css/arco.css";\n@import "./style.css";\n',
+      resolveDir: path.join(pkgRoot, "src/renderer"),
+      loader: "css",
+    },
+    bundle: true,
+    nodePaths: [path.join(pkgRoot, "node_modules")],
+    outfile: path.join(pkgRoot, "dist/esm/renderer/style.css"),
+  });
+
   await writeFile(path.join(pkgRoot, "dist/esm/package.json"), JSON.stringify({ type: "module" }) + "\n");
-  await copyCssFiles(path.join(pkgRoot, "src/renderer"), path.join(pkgRoot, "dist/esm/renderer"));
 }
 
 build().catch((error) => {

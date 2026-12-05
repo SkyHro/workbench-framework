@@ -1,3 +1,4 @@
+import "@arco-design/web-react/es/_util/react-19-adapter";
 export { WorkbenchApp } from "./app/WorkbenchApp";
 export type {
   AppPrimaryNav,
