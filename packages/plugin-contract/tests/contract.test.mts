@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import * as sdk from "@workbench/plugin-sdk";
-import { parseIndex, parsePackage } from "@workbench/plugin-contract";
+import * as sdk from "@skyhro/workbench-plugin-sdk";
+import { parseIndex, parsePackage } from "@skyhro/workbench-plugin-contract";
 
 const base = {
   apiVersion: 2 as const,

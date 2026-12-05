@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { serve } from "@workbench/market/server";
+import { serve } from "@skyhro/workbench-market/server";
 
 const require = createRequire(import.meta.url);
 const { createWorkbenchWebServer } = require("../dist/cjs/main/web-index.js") as typeof import("../src/main/web-index");

@@ -1,4 +1,4 @@
-import type { LocalePack, LocaleVariant } from "@workbench/plugin-contract";
+import type { LocalePack, LocaleVariant } from "@skyhro/workbench-plugin-contract";
 import i18next, { type i18n, type InitOptions } from "i18next";
 import { mainMessages } from "./messages/main";
 import { pluginMessages } from "./messages/plugins";

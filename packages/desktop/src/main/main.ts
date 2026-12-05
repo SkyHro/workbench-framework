@@ -1,4 +1,4 @@
-import { createWorkbenchMain } from "@workbench/core/main";
+import { createWorkbenchMain } from "@skyhro/workbench-core/main";
 import * as path from "node:path";
 import { createDesktopOptions } from "./app-options";
 

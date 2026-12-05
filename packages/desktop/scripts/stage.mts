@@ -35,7 +35,7 @@ export async function stageDesktopApp(root: string, stage: string, manifest: Des
     "--ignore-scripts",
     "--config.node-linker=hoisted",
     "--filter",
-    "@workbench/desktop...",
+    "@skyhro/workbench-desktop...",
   ];
   if (process.env.npm_execpath && /\.[cm]?js$/i.test(process.env.npm_execpath)) {
     execFileSync(process.execPath, [process.env.npm_execpath, ...installArgs], { cwd: stage, stdio: "inherit" });
@@ -49,5 +49,5 @@ export async function stageDesktopApp(root: string, stage: string, manifest: Des
     version,
     main: "packages/desktop/" + main,
   }));
-  await rm(path.join(stage, "node_modules/@workbench/desktop"), { force: true });
+  await rm(path.join(stage, "node_modules/@skyhro/workbench-desktop"), { force: true });
 }

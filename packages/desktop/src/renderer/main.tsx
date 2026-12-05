@@ -1,6 +1,6 @@
 import "@arco-design/web-react/es/_util/react-19-adapter";
 import "@arco-design/web-react/dist/css/arco.css";
-import "@workbench/core/style.css";
+import "@skyhro/workbench-core/style.css";
 import "./style.css";
 import {
   WorkbenchApp,
@@ -9,7 +9,7 @@ import {
   t,
   useNavigationStore,
   type WorkbenchAppConfig,
-} from "@workbench/core/renderer";
+} from "@skyhro/workbench-core/renderer";
 import { LayoutGrid } from "lucide-react";
 import { createRoot } from "react-dom/client";
 import { desktopMessages } from "../shared/messages";

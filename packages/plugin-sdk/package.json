@@ -1,5 +1,5 @@
 {
-  "name": "@workbench/plugin-sdk",
+  "name": "@skyhro/workbench-plugin-sdk",
   "version": "2.1.0",
   "license": "MIT",
   "keywords": ["workbench", "plugin-sdk", "electron", "extensions"],

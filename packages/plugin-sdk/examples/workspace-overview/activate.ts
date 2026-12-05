@@ -1,4 +1,4 @@
-import type { Context, Slot, StructuredView } from "@workbench/plugin-sdk";
+import type { Context, Slot, StructuredView } from "@skyhro/workbench-plugin-sdk";
 
 export function activate(context: Context<Slot>): StructuredView {
   if (context.item) {

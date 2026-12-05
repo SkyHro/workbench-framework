@@ -2,7 +2,7 @@ import { createRequire } from "node:module";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
-import { bundleEntry } from "@workbench/plugin-sdk/node";
+import { bundleEntry } from "@skyhro/workbench-plugin-sdk/node";
 
 const require = createRequire(import.meta.url);
 const { PluginRegistry } = require("../dist/cjs/main/plugins") as typeof import("../src/main/plugins");
@@ -25,7 +25,7 @@ const sampleItem: import("../src/shared/model").CorePluginItem = {
 test("外部插件按已安装版本、位置及启用状态解析", async () => {
   const db = new DatabaseSync(":memory:");
   const registry = new PluginRegistry(db);
-  const resolve = (slot: import("@workbench/plugin-sdk").Slot = "item.detail") =>
+  const resolve = (slot: import("@skyhro/workbench-plugin-sdk").Slot = "item.detail") =>
     resolveContribution(registry.list(), slot, sample.id, "item-summary");
   registry.import(sample);
   assert.throws(resolve);

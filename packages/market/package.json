@@ -1,14 +1,14 @@
 {
-  "name": "@workbench/market",
+  "name": "@skyhro/workbench-market",
   "private": true,
   "scripts": {
     "start": "node src/server.mts",
-    "build": "pnpm --filter @workbench/plugin-sdk build && pnpm --filter @workbench/plugin-sdk build:examples && node scripts/build.mts",
+    "build": "pnpm --filter @skyhro/workbench-plugin-sdk build && pnpm --filter @skyhro/workbench-plugin-sdk build:examples && node scripts/build.mts",
     "add-publisher": "node scripts/add-publisher.mts",
     "test": "node --test tests/*.test.mts"
   },
   "dependencies": {
-    "@workbench/plugin-contract": "workspace:*",
+    "@skyhro/workbench-plugin-contract": "workspace:*",
     "fastify": "^5.12.8"
   },
   "version": "0.0.0",
@@ -16,6 +16,6 @@
     "./server": "./src/server.mts"
   },
   "devDependencies": {
-    "@workbench/plugin-sdk": "workspace:*"
+    "@skyhro/workbench-plugin-sdk": "workspace:*"
   }
 }

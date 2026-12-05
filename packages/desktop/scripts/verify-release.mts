@@ -2,14 +2,14 @@ import { createRequire } from "node:module";
 import { DatabaseSync } from "node:sqlite";
 
 const require = createRequire(import.meta.url);
-const { PluginRegistry } = require("@workbench/core/main") as typeof import("@workbench/core/main");
+const { PluginRegistry } = require("@skyhro/workbench-core/main") as typeof import("@skyhro/workbench-core/main");
 const pkg = require("../package.json") as { version: string };
 const source = require("../dist/main/market-source.json") as typeof import("../src/main/market-source.json");
 
 async function verify() {
   let localMarket: { server: { close: () => void }; url: string } | null = null;
   if (!source.url) {
-    const { serve, sharedOptions } = await import("@workbench/market/server");
+    const { serve, sharedOptions } = await import("@skyhro/workbench-market/server");
     localMarket = await serve(0, undefined, sharedOptions());
     process.env.WORKBENCH_MARKET_URL = localMarket.url;
   } else {

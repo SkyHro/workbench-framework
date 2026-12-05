@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
-import type { Manifest } from "@workbench/plugin-contract";
+import type { Manifest } from "@skyhro/workbench-plugin-contract";
 import { createRequire } from "node:module";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
-import { serve } from "@workbench/market/server";
+import { serve } from "@skyhro/workbench-market/server";
 
 function theme(plugin: Manifest | null) {
   assert.ok(plugin?.kind === "appearance.theme");
@@ -97,7 +97,7 @@ test("市场手绘风格按需下载，离线恢复，与配色独立", async t 
   const registry = new PluginRegistry(db);
   const id = "workbench.sketch";
   const fixture = require("../../market/assets/plugins/workbench.sketch-1.1.0.json");
-  const index = require("@workbench/plugin-contract/catalog.json");
+  const index = require("@skyhro/workbench-plugin-contract/catalog.json");
   const requests: string[] = [];
   const bytes = readFileSync(require.resolve("../../market/assets/plugins/workbench.sketch-1.1.0.json"));
   let offline = false;

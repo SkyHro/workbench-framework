@@ -20,4 +20,4 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
-      - run: pnpm --filter @workbench/desktop run verify:release
+      - run: pnpm --filter @skyhro/workbench-desktop run verify:release

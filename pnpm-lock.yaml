@@ -11,7 +11,7 @@ importers:
       '@types/node':
         specifier: ^24.19.2
         version: 24.19.2
-      '@workbench/market':
+      '@skyhro/workbench-market':
         specifier: workspace:*
         version: link:packages/market
       typescript:
@@ -26,10 +26,10 @@ importers:
       '@jitl/quickjs-wasmfile-release-sync':
         specifier: ^0.32.0
         version: 0.32.0
-      '@workbench/plugin-contract':
+      '@skyhro/workbench-plugin-contract':
         specifier: workspace:*
         version: link:../plugin-contract
-      '@workbench/plugin-sdk':
+      '@skyhro/workbench-plugin-sdk':
         specifier: workspace:*
         version: link:../plugin-sdk
       i18next:
@@ -69,7 +69,7 @@ importers:
       '@types/react-dom':
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.0)
-      '@workbench/market':
+      '@skyhro/workbench-market':
         specifier: workspace:*
         version: link:../market
       electron:
@@ -87,10 +87,10 @@ importers:
       '@arco-design/web-react':
         specifier: ^2.66.18
         version: 2.66.18(@types/react@19.3.0)(react-dom@19.3.1)(react@19.3.1)
-      '@workbench/core':
+      '@skyhro/workbench-core':
         specifier: workspace:*
         version: link:../core
-      '@workbench/plugin-sdk':
+      '@skyhro/workbench-plugin-sdk':
         specifier: workspace:*
         version: link:../plugin-sdk
       lucide-react:
@@ -118,10 +118,10 @@ importers:
       '@types/react-dom':
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.0)
-      '@workbench/market':
+      '@skyhro/workbench-market':
         specifier: workspace:*
         version: link:../market
-      '@workbench/plugin-contract':
+      '@skyhro/workbench-plugin-contract':
         specifier: workspace:*
         version: link:../plugin-contract
       electron:
@@ -136,20 +136,20 @@ importers:
 
   packages/market:
     dependencies:
-      '@workbench/plugin-contract':
+      '@skyhro/workbench-plugin-contract':
         specifier: workspace:*
         version: link:../plugin-contract
       fastify:
         specifier: ^5.12.8
         version: 5.12.8
     devDependencies:
-      '@workbench/plugin-sdk':
+      '@skyhro/workbench-plugin-sdk':
         specifier: workspace:*
         version: link:../plugin-sdk
 
   packages/plugin-contract:
     dependencies:
-      '@workbench/plugin-sdk':
+      '@skyhro/workbench-plugin-sdk':
         specifier: workspace:*
         version: link:../plugin-sdk
 

@@ -1,5 +1,5 @@
 import { Card, Checkbox, Input, InputNumber, List, Space, Switch, Typography } from "@arco-design/web-react";
-import type { PermissionKind, PermissionSpec, SettingField } from "@workbench/plugin-sdk";
+import type { PermissionKind, PermissionSpec, SettingField } from "@skyhro/workbench-plugin-sdk";
 import { useEffect, useState } from "react";
 import type { Listing } from "../../../main/plugins";
 import { desk } from "../../app/bridge";

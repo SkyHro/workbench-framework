@@ -1,5 +1,5 @@
 import { Button, Card, Collapse, Message, Space, Spin, Tag, Typography } from "@arco-design/web-react";
-import type { Contribution, PluginOutput, Slot } from "@workbench/plugin-sdk";
+import type { Contribution, PluginOutput, Slot } from "@skyhro/workbench-plugin-sdk";
 import { useCallback, useEffect, useState } from "react";
 import type { CorePluginItem } from "../../../shared/model";
 import type { Listing } from "../../../main/plugins";

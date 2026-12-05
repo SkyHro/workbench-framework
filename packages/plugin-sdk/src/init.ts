@@ -53,7 +53,7 @@ async function scaffold(dir: string, opts: { template: TemplateKind; id: string 
   await writeFile(path.join(dir, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
   await mkdir(path.join(dir, "src"), { recursive: true });
   const source = [
-    'import type { Context, HostApi, StructuredView } from "@workbench/plugin-sdk";',
+    'import type { Context, HostApi, StructuredView } from "@skyhro/workbench-plugin-sdk";',
     "",
     isHost
       ? "export async function activate(context: Context, api?: HostApi): Promise<StructuredView> {"

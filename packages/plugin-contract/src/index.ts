@@ -9,7 +9,7 @@ import {
   type PermissionSpec,
   type RuntimeKind,
   type SettingField,
-} from "@workbench/plugin-sdk";
+} from "@skyhro/workbench-plugin-sdk";
 import {
   parseAppearanceStyle,
   parseLocalePack,

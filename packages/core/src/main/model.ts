@@ -1,4 +1,4 @@
-import type { PermissionKind, Slot } from "@workbench/plugin-sdk";
+import type { PermissionKind, Slot } from "@skyhro/workbench-plugin-sdk";
 import type { MarketSourceEntry } from "../shared/model";
 import type { SupportSnapshot } from "../shared/support";
 import type { ExtensionExecutionResult } from "./extensions/runtime";

@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
-import type { LocalePack, Manifest } from "@workbench/plugin-contract";
-import { serve } from "@workbench/market/server";
+import type { LocalePack, Manifest } from "@skyhro/workbench-plugin-contract";
+import { serve } from "@skyhro/workbench-market/server";
 
 const require = createRequire(import.meta.url);
 const {

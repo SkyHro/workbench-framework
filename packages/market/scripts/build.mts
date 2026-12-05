@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import catalog from "@workbench/plugin-contract/catalog.json" with { type: "json" };
+import catalog from "@skyhro/workbench-plugin-contract/catalog.json" with { type: "json" };
 
 (async () => {
   const out = path.join(import.meta.dirname, "../dist");

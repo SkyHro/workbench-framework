@@ -6,7 +6,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { serve } from "@workbench/market/server";
+import { serve } from "@skyhro/workbench-market/server";
 
 const require = createRequire(import.meta.url);
 const { PluginRegistry } = require("../../packages/core/dist/cjs/main/plugins") as typeof import("../../packages/core/src/main/plugins");

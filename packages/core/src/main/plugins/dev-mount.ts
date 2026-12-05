@@ -2,9 +2,9 @@ import { existsSync } from "node:fs";
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { parsePackage, type Manifest } from "@workbench/plugin-contract";
-import { validateExtensionHeader } from "@workbench/plugin-sdk";
-import { bundleEntry } from "@workbench/plugin-sdk/node";
+import { parsePackage, type Manifest } from "@skyhro/workbench-plugin-contract";
+import { validateExtensionHeader } from "@skyhro/workbench-plugin-sdk";
+import { bundleEntry } from "@skyhro/workbench-plugin-sdk/node";
 import { tMain } from "../i18n";
 
 export interface DevMountEntry {

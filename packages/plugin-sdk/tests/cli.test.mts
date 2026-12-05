@@ -8,7 +8,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { promisify } from "node:util";
-import { validatePlugin } from "@workbench/plugin-sdk";
+import { validatePlugin } from "@skyhro/workbench-plugin-sdk";
 
 const run = promisify(execFile);
 const cli = (name: string) => path.resolve(import.meta.dirname, "../dist", name + ".js");

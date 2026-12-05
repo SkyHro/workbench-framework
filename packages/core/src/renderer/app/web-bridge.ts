@@ -1,4 +1,4 @@
-import { MAX_PACKAGE_BYTES } from "@workbench/plugin-sdk";
+import { MAX_PACKAGE_BYTES } from "@skyhro/workbench-plugin-sdk";
 import type { CoreWorkbench } from "../../main/model";
 import { t } from "./i18n";
 
@@ -73,7 +73,7 @@ function subscribeEvent(eventName: string, listener: EventListener): () => void 
   return () => { group?.delete(listener); };
 }
 
-/** Browser implementation of CoreWorkbench backed by @workbench/core HTTP + SSE endpoints. */
+/** Browser implementation of CoreWorkbench backed by @skyhro/workbench-core HTTP + SSE endpoints. */
 export function createWebBridge(): CoreWorkbench {
   return {
     platformMode: "web",

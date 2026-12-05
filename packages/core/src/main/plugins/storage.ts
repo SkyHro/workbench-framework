@@ -1,6 +1,6 @@
 import type { DatabaseSync } from "node:sqlite";
 import { tMain } from "../i18n";
-import type { SettingField } from "@workbench/plugin-sdk";
+import type { SettingField } from "@skyhro/workbench-plugin-sdk";
 
 const MAX_KV_KEYS = 200;
 const MAX_KV_BYTES = 1024 * 1024;

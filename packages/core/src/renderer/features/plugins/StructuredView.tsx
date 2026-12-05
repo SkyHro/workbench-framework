@@ -1,7 +1,7 @@
 import {
   Card, Checkbox, Collapse, Descriptions, Input, InputNumber, Space, Statistic, Table, Tag, Typography,
 } from "@arco-design/web-react";
-import type { StructuredBlock, StructuredView } from "@workbench/plugin-sdk";
+import type { StructuredBlock, StructuredView } from "@skyhro/workbench-plugin-sdk";
 import { useState } from "react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";

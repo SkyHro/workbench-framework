@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { MAX_PACKAGE_BYTES } from "@workbench/plugin-sdk";
-import { parsePackage, metadata, type Entry, type Manifest } from "@workbench/plugin-contract";
+import { MAX_PACKAGE_BYTES } from "@skyhro/workbench-plugin-sdk";
+import { parsePackage, metadata, type Entry, type Manifest } from "@skyhro/workbench-plugin-contract";
 import { tMain } from "../i18n";
 
 const DEFAULT_FALLBACK_MARKET = "http://127.0.0.1:4179/";

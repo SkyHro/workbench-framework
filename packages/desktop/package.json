@@ -1,5 +1,5 @@
 {
-  "name": "@workbench/desktop",
+  "name": "@skyhro/workbench-desktop",
   "productName": "桌面工作台",
   "version": "0.1.0",
   "private": true,
@@ -7,7 +7,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit && tsc -p src/main --noEmit",
     "build:main": "tsc -p src/main",
-    "build": "pnpm --filter @workbench/core build && pnpm run build:main && node scripts/configure.mts && vite build --base ./ --outDir dist/ui --emptyOutDir",
+    "build": "pnpm --filter @skyhro/workbench-core build && pnpm run build:main && node scripts/configure.mts && vite build --base ./ --outDir dist/ui --emptyOutDir",
     "start": "pnpm run build && node scripts/start.mts",
     "start:web": "pnpm run build && node scripts/start.mts --web",
     "verify:release": "pnpm --dir ../.. run build && node scripts/verify-release.mts",
@@ -18,8 +18,8 @@
   },
   "dependencies": {
     "@arco-design/web-react": "^2.66.18",
-    "@workbench/core": "workspace:*",
-    "@workbench/plugin-sdk": "workspace:*",
+    "@skyhro/workbench-core": "workspace:*",
+    "@skyhro/workbench-plugin-sdk": "workspace:*",
     "lucide-react": "^0.468.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -30,8 +30,8 @@
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "@workbench/market": "workspace:*",
-    "@workbench/plugin-contract": "workspace:*",
+    "@skyhro/workbench-market": "workspace:*",
+    "@skyhro/workbench-plugin-contract": "workspace:*",
     "electron": "45.4.1",
     "typescript": "~5.9.3",
     "vite": "^7.3.8"

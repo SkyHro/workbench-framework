@@ -1,4 +1,4 @@
-import type { LocalePack } from "@workbench/plugin-contract";
+import type { LocalePack } from "@skyhro/workbench-plugin-contract";
 import {
   applyLocalePackSync,
   createWorkbenchI18nSync,

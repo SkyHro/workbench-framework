@@ -1,8 +1,8 @@
-import { comparePluginVersions } from "@workbench/plugin-contract/version";
+import { comparePluginVersions } from "@skyhro/workbench-plugin-contract/version";
 import { DatabaseSync } from "node:sqlite";
-import { supportsWorkbench } from "@workbench/plugin-sdk";
-import { type Entry, type Manifest } from "@workbench/plugin-contract";
-import catalog from "@workbench/plugin-contract/catalog.json";
+import { supportsWorkbench } from "@skyhro/workbench-plugin-sdk";
+import { type Entry, type Manifest } from "@skyhro/workbench-plugin-contract";
+import catalog from "@skyhro/workbench-plugin-contract/catalog.json";
 import type { ActiveMarketOrigin } from "./sources";
 
 export const market = catalog as Entry[];

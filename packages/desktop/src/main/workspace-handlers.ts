@@ -1,4 +1,4 @@
-import { tMain, type WorkbenchHostContext } from "@workbench/core/web";
+import { tMain, type WorkbenchHostContext } from "@skyhro/workbench-core/web";
 import type { CreateWorkspaceItemInput } from "../shared/model";
 import { WorkspaceStore } from "./workspace-store";
 

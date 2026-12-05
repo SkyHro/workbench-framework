@@ -13,7 +13,7 @@ const namespace = (namespaceArg || "").trim();
 const publisher = (publisherArg || "").trim();
 
 if (!namespace || !publisher) {
-  console.error("用法: pnpm --filter @workbench/market run add-publisher -- <namespace> <publisher> [publishers.json]");
+  console.error("用法: pnpm --filter @skyhro/workbench-market run add-publisher -- <namespace> <publisher> [publishers.json]");
   process.exit(1);
 }
 if (!/^[a-z][a-z0-9-]*$/.test(namespace) || namespace === "workbench") {

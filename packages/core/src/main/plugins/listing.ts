@@ -1,6 +1,6 @@
-import { comparePluginVersions } from "@workbench/plugin-contract/version";
-import type { Header, Manifest } from "@workbench/plugin-contract";
-import type { PermissionKind } from "@workbench/plugin-sdk";
+import { comparePluginVersions } from "@skyhro/workbench-plugin-contract/version";
+import type { Header, Manifest } from "@skyhro/workbench-plugin-contract";
+import type { PermissionKind } from "@skyhro/workbench-plugin-sdk";
 import type { SettingValues } from "./storage";
 
 export type PluginAction =

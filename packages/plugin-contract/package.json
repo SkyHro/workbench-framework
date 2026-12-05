@@ -1,5 +1,5 @@
 {
-  "name": "@workbench/plugin-contract",
+  "name": "@skyhro/workbench-plugin-contract",
   "version": "0.0.0",
   "private": true,
   "exports": {
@@ -18,7 +18,7 @@
     "test": "pnpm run build && node --test tests/*.test.mts"
   },
   "dependencies": {
-    "@workbench/plugin-sdk": "workspace:*"
+    "@skyhro/workbench-plugin-sdk": "workspace:*"
   },
   "type": "module"
 }

@@ -9,7 +9,7 @@ import koKR from "@arco-design/web-react/es/locale/ko-KR";
 import zhCN from "@arco-design/web-react/es/locale/zh-CN";
 import zhHK from "@arco-design/web-react/es/locale/zh-HK";
 import zhTW from "@arco-design/web-react/es/locale/zh-TW";
-import type { LocalePack } from "@workbench/plugin-contract";
+import type { LocalePack } from "@skyhro/workbench-plugin-contract";
 import { useLayoutEffect, useMemo } from "react";
 import type { Listing } from "../../main/plugins";
 import {

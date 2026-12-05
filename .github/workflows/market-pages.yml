@@ -27,7 +27,7 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @workbench/market build
+      - run: pnpm --filter @skyhro/workbench-market build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: packages/market/dist

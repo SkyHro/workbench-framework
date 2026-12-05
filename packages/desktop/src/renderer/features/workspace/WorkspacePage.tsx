@@ -9,7 +9,7 @@ import {
   useCatalog,
   useNavigationStore,
   useT,
-} from "@workbench/core/renderer";
+} from "@skyhro/workbench-core/renderer";
 import { ArrowLeft, Layers, Plus, Puzzle, RefreshCw, Search, Trash2 } from "lucide-react";
 import { useMemo, useState, type ReactNode } from "react";
 import { CreateItemModal } from "./CreateItemModal";

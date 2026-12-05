@@ -1,7 +1,7 @@
 import { fork } from "node:child_process";
 import * as path from "node:path";
-import type { Context, Extension, PluginOutput, Slot } from "@workbench/plugin-sdk";
-import { normalizePluginOutput, permissionExecArgv } from "@workbench/plugin-sdk/node";
+import type { Context, Extension, PluginOutput, Slot } from "@skyhro/workbench-plugin-sdk";
+import { normalizePluginOutput, permissionExecArgv } from "@skyhro/workbench-plugin-sdk/node";
 import { tMain } from "../i18n";
 import type { PluginRegistry } from "../plugins";
 
@@ -27,7 +27,7 @@ export function runHostExtension(
   if (missing.length) {
     throw new Error(tMain("main.ext.missingPermissions", { perms: missing.join("、") }));
   }
-  const childPath = path.join(path.dirname(require.resolve("@workbench/plugin-sdk/node")), "host-child.js");
+  const childPath = path.join(path.dirname(require.resolve("@skyhro/workbench-plugin-sdk/node")), "host-child.js");
   const readRoots = [path.dirname(childPath)];
   const execArgv = permissionExecArgv(plugin.permissions ?? [], readRoots);
   const effects: ExtensionEffects = {};

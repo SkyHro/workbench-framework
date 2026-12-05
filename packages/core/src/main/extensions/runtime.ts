@@ -1,6 +1,6 @@
 import { Worker } from "node:worker_threads";
 import * as path from "node:path";
-import type { Context, Contribution, Extension, PluginOutput, Slot } from "@workbench/plugin-sdk";
+import type { Context, Contribution, Extension, PluginOutput, Slot } from "@skyhro/workbench-plugin-sdk";
 import type { CorePluginItem } from "../../shared/model";
 import { tMain } from "../i18n";
 import type { Listing } from "../plugins";

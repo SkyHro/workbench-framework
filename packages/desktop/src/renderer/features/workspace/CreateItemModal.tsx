@@ -1,5 +1,5 @@
 import { Input, Modal, Space } from "@arco-design/web-react";
-import { reportError, useT } from "@workbench/core/renderer";
+import { reportError, useT } from "@skyhro/workbench-core/renderer";
 import { useState } from "react";
 import { createWorkspaceItem } from "./workspace-store";
 

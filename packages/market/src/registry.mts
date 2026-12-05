@@ -1,5 +1,5 @@
-import { parsePackage, metadata } from "@workbench/plugin-contract";
-import { comparePluginVersions } from "@workbench/plugin-contract/version";
+import { parsePackage, metadata } from "@skyhro/workbench-plugin-contract";
+import { comparePluginVersions } from "@skyhro/workbench-plugin-contract/version";
 import { DatabaseSync } from "node:sqlite";
 import { createHash, timingSafeEqual } from "node:crypto";
 import { readFileSync } from "node:fs";

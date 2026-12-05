@@ -1,4 +1,4 @@
-import type { PermissionKind, StructuredView } from "@workbench/plugin-sdk";
+import type { PermissionKind, StructuredView } from "@skyhro/workbench-plugin-sdk";
 import type { CorePluginItem } from "../../shared/model";
 import { resolveContribution, runContributionWithEffects } from "../extensions/runtime";
 import { tMain } from "../i18n";

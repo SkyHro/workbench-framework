@@ -1,4 +1,4 @@
-import { tMain, type WorkbenchBaseOptions } from "@workbench/core/web";
+import { tMain, type WorkbenchBaseOptions } from "@skyhro/workbench-core/web";
 import releaseMarket from "./market-source.json";
 import { migrateDatabase } from "./migrations";
 import { registerWorkspaceHandlers } from "./workspace-handlers";

@@ -12,9 +12,9 @@
 | 构建桌面与 Web 产物 | `pnpm run build` |
 | 检查类型与文件行数 | `pnpm run typecheck` |
 | 运行全部测试 | `pnpm test` |
-| 添加市场发布者凭据 | `pnpm --filter @workbench/market run add-publisher -- <namespace> <publisher>` |
+| 添加市场发布者凭据 | `pnpm --filter @skyhro/workbench-market run add-publisher -- <namespace> <publisher>` |
 
-`pnpm run build:sources` 重建 SDK、共享契约、`@workbench/core` 与示例扩展。单包任务在包目录运行，或在根目录用 `pnpm --filter <包名> <命令>` 调用。
+`pnpm run build:sources` 重建 SDK、共享契约、`@skyhro/workbench-core` 与示例扩展。单包任务在包目录运行，或在根目录用 `pnpm --filter <包名> <命令>` 调用。
 
 ## 按包查阅
 

@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { once } from "node:events";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { serve } from "@workbench/market/server";
+import { serve } from "@skyhro/workbench-market/server";
 
 test("发布校验凭据与体积，下载保留作者的原始字节", async t => {
   const token = "market-test-token";

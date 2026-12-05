@@ -2,7 +2,7 @@ import { app, BrowserWindow, dialog, ipcMain, nativeTheme, shell } from "electro
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import { pathToFileURL } from "node:url";
-import { MAX_PACKAGE_BYTES } from "@workbench/plugin-sdk";
+import { MAX_PACKAGE_BYTES } from "@skyhro/workbench-plugin-sdk";
 import { initialWindowBackgroundColor } from "../shared/workbench-settings";
 import {
   captureCoreHandlerError,

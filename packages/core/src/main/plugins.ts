@@ -1,10 +1,10 @@
 import { DatabaseSync } from "node:sqlite";
-import { supportsWorkbench, legacyWorkbenchRange, type PermissionKind } from "@workbench/plugin-sdk";
+import { supportsWorkbench, legacyWorkbenchRange, type PermissionKind } from "@skyhro/workbench-plugin-sdk";
 import {
   parsePackage, parseIndex, metadata, type Header, type LocalePack, type Theme, type Manifest,
-} from "@workbench/plugin-contract";
-export type { Header, LocalePack, Theme, Manifest, Palette } from "@workbench/plugin-contract";
-import { comparePluginVersions } from "@workbench/plugin-contract/version";
+} from "@skyhro/workbench-plugin-contract";
+export type { Header, LocalePack, Theme, Manifest, Palette } from "@skyhro/workbench-plugin-contract";
+import { comparePluginVersions } from "@skyhro/workbench-plugin-contract/version";
 import type { MarketSourceEntry } from "../shared/model";
 import type { Listing, PluginAction } from "./plugins/listing";
 export type { Listing, PluginAction } from "./plugins/listing";

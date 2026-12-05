@@ -1,4 +1,4 @@
-import { isRecord } from "@workbench/plugin-sdk";
+import { isRecord } from "@skyhro/workbench-plugin-sdk";
 
 export type StylePreset = "sketch" | "clean" | "compact";
 

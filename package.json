@@ -3,16 +3,16 @@
   "private": true,
   "packageManager": "pnpm@8.15.9",
   "scripts": {
-    "start": "pnpm run typecheck && pnpm --filter @workbench/desktop start",
-    "start:web": "pnpm run typecheck && pnpm --filter @workbench/desktop start:web",
-    "build": "pnpm run typecheck && pnpm --filter @workbench/desktop build",
+    "start": "pnpm run typecheck && pnpm --filter @skyhro/workbench-desktop start",
+    "start:web": "pnpm run typecheck && pnpm --filter @skyhro/workbench-desktop start:web",
+    "build": "pnpm run typecheck && pnpm --filter @skyhro/workbench-desktop build",
     "test": "pnpm run typecheck && pnpm -r --if-present test && node --test scripts/tests/*.test.mts tests/integration/*.test.mts",
-    "typecheck": "node scripts/check-file-lines.mts && pnpm run build:sources && pnpm --filter @workbench/core typecheck && pnpm --filter @workbench/desktop typecheck && tsc -p tsconfig.tools.json",
-    "build:sources": "pnpm --filter @workbench/plugin-sdk build && pnpm --filter @workbench/plugin-contract build && pnpm --filter @workbench/core build && pnpm --filter @workbench/plugin-sdk build:examples",
+    "typecheck": "node scripts/check-file-lines.mts && pnpm run build:sources && pnpm --filter @skyhro/workbench-core typecheck && pnpm --filter @skyhro/workbench-desktop typecheck && tsc -p tsconfig.tools.json",
+    "build:sources": "pnpm --filter @skyhro/workbench-plugin-sdk build && pnpm --filter @skyhro/workbench-plugin-contract build && pnpm --filter @skyhro/workbench-core build && pnpm --filter @skyhro/workbench-plugin-sdk build:examples",
     "prepare": "pnpm run build:sources"
   },
   "devDependencies": {
-    "@workbench/market": "workspace:*",
+    "@skyhro/workbench-market": "workspace:*",
     "@types/node": "^24.19.2",
     "typescript": "~5.9.3"
   }

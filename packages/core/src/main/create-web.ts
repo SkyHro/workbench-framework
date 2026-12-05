@@ -50,7 +50,7 @@ function sendJson(res: http.ServerResponse, status: number, body: unknown): void
   res.end(JSON.stringify(body));
 }
 
-/** Starts a standalone Node HTTP + SSE backend serving both @workbench/core RPCs and built UI assets. */
+/** Starts a standalone Node HTTP + SSE backend serving both @skyhro/workbench-core RPCs and built UI assets. */
 export async function createWorkbenchWebServer(options: WorkbenchWebOptions): Promise<WorkbenchWebInstance> {
   initExtraMessages(options.extraMessages);
 

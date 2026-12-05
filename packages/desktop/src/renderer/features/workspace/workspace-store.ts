@@ -1,5 +1,5 @@
-import { desk } from "@workbench/core/renderer";
-import { formatIpcError } from "@workbench/core/shared";
+import { desk } from "@skyhro/workbench-core/renderer";
+import { formatIpcError } from "@skyhro/workbench-core/shared";
 import { create } from "zustand";
 import type { CreateWorkspaceItemInput, WorkspaceItem } from "../../../shared/model";
 

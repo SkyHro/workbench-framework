@@ -1,4 +1,4 @@
-import { parsePackage } from "@workbench/plugin-contract";
+import { parsePackage } from "@skyhro/workbench-plugin-contract";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -15,7 +15,7 @@ if (!repo) throw new Error("请通过环境变量 WORKBENCH_MARKET_REPO 指定�
 const gh = (args: string[]) => execFileSync("gh", [...args, "--repo", repo], { encoding: "utf8" });
 const { version } = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
 const pluginPath = process.argv[2] && path.resolve(process.env.INIT_CWD || root, process.argv[2]);
-if (process.argv.length !== 3 || !pluginPath) throw Error("用法：pnpm --filter @workbench/desktop release:publish -- <插件版本包.json>");
+if (process.argv.length !== 3 || !pluginPath) throw Error("用法：pnpm --filter @skyhro/workbench-desktop release:publish -- <插件版本包.json>");
 assert.ok(process.platform === "darwin" && process.arch === "arm64", "当前发行目标为 macOS Apple Silicon");
 const actor = execFileSync("gh", ["api", "user", "--jq", ".login"], { encoding: "utf8" }).trim();
 const permission = execFileSync("gh", ["api", "repos/" + repo + "/collaborators/" + actor + "/permission", "--jq", ".permission"], { encoding: "utf8" });
@@ -33,7 +33,7 @@ const existing: { isDraft: boolean; assets: { name: string; digest: string }[] }
 assert.ok(!existing || existing.isDraft, "此客户端版本已发布。发布单个新插件请使用管理员表单");
 const zip = "workbench-" + version + "-macos-arm64.zip";
 const assets = new Map(existing?.assets.map(asset => [asset.name, asset]));
-if (!assets.has(zip) && !assets.has(zip + ".sha256")) pnpm("--filter", "@workbench/desktop", "run", "package:mac");
+if (!assets.has(zip) && !assets.has(zip + ".sha256")) pnpm("--filter", "@skyhro/workbench-desktop", "run", "package:mac");
 if (!existing) gh(["release", "create", tag, "--draft", "--prerelease", "--target", "master", "--title", "Workbench " + version + " · macOS Apple Silicon", "--notes", "含客户端 ZIP 与 SHA-256 校验文件。"]);
 for (const file of [path.join(releaseDir, zip), path.join(releaseDir, zip + ".sha256"), pluginPath]) {
   const filename = path.basename(file), asset = assets.get(filename);

@@ -1,10 +1,10 @@
 import type { Publisher } from "./registry.mts";
-import { MAX_PACKAGE_BYTES } from "@workbench/plugin-sdk";
+import { MAX_PACKAGE_BYTES } from "@skyhro/workbench-plugin-sdk";
 import Fastify from "fastify";
 import fs from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
-import catalog from "@workbench/plugin-contract/catalog.json" with {type: "json"};
+import catalog from "@skyhro/workbench-plugin-contract/catalog.json" with {type: "json"};
 import { Registry, MarketError, readPublishers } from "./registry.mts";
 
 async function serve(port = 0, directory = path.join(import.meta.dirname, "../assets/plugins"), options: { database?: string; publishers?: Publisher[]; seed?: {id: string}[] } = {}) {

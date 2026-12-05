@@ -1,4 +1,4 @@
-import type { Context, Extension, Slot } from "@workbench/plugin-sdk";
+import type { Context, Extension, Slot } from "@skyhro/workbench-plugin-sdk";
 import type { CorePluginItem } from "../../shared/model";
 import type { PluginRegistry } from "../plugins";
 

@@ -1,4 +1,4 @@
-import { createWorkbenchWebServer } from "@workbench/core/web";
+import { createWorkbenchWebServer } from "@skyhro/workbench-core/web";
 import { mkdirSync } from "node:fs";
 import * as path from "node:path";
 import { createDesktopOptions } from "./app-options";

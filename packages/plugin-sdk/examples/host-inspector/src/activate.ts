@@ -1,4 +1,4 @@
-import type { Context, HostApi, Slot, StructuredView } from "@workbench/plugin-sdk";
+import type { Context, HostApi, Slot, StructuredView } from "@skyhro/workbench-plugin-sdk";
 
 export async function activate(context: Context<Slot>, api?: HostApi): Promise<StructuredView> {
   if (context.slot === "item.actions" && context.item) {

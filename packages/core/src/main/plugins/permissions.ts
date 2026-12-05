@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { Extension, PermissionKind } from "@workbench/plugin-sdk";
+import type { Extension, PermissionKind } from "@skyhro/workbench-plugin-sdk";
 
 export class PluginPermissions {
   constructor(private db: DatabaseSync) {

@@ -3,7 +3,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { createRequire } from "node:module";
 import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
-import { serve } from "@workbench/market/server";
+import { serve } from "@skyhro/workbench-market/server";
 
 const require = createRequire(import.meta.url);
 const { PluginRegistry } = require("../dist/cjs/main/plugins") as typeof import("../src/main/plugins");

@@ -76,7 +76,7 @@ function resolveMacDevExecutable(electronExec: string): string {
 }
 
 async function startLocalMarket() {
-  const { serve, sharedOptions } = await import("@workbench/market/server");
+  const { serve, sharedOptions } = await import("@skyhro/workbench-market/server");
   const options = sharedOptions();
   const market = await serve(0, undefined, options);
   return { ...market, id: "dev:" + resolvePath(options.database) };

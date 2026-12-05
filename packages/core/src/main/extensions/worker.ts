@@ -1,7 +1,7 @@
 import { parentPort, workerData } from "node:worker_threads";
 import { newQuickJSWASMModuleFromVariant } from "quickjs-emscripten-core";
 import release from "@jitl/quickjs-wasmfile-release-sync";
-import { formatQuickJSError, normalizePluginOutput } from "@workbench/plugin-sdk/node";
+import { formatQuickJSError, normalizePluginOutput } from "@skyhro/workbench-plugin-sdk/node";
 
 async function run() {
   const variant = ((release as unknown as { default?: unknown }).default ?? release) as Parameters<typeof newQuickJSWASMModuleFromVariant>[0];
