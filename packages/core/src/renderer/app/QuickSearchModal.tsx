@@ -1,4 +1,4 @@
-import { Empty, Input, List, Modal, Tag, Typography } from "@arco-design/web-react";
+import { Button, Empty, Input, List, Modal, Tag, Typography } from "@arco-design/web-react";
 import { Search } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useCatalog } from "../features/plugins/catalog-store";
@@ -130,8 +130,9 @@ export function QuickSearchModal({
               dataSource={filtered}
               render={(item, idx) => (
                 <List.Item key={item.id} style={{ padding: 0, borderBottom: 0 }}>
-                  <button
-                    type="button"
+                  <Button
+                    type="text"
+                    long
                     className={`quick-search-row${idx === activeIndex ? " is-active" : ""}`}
                     onMouseEnter={() => setActiveIndex(idx)}
                     onClick={() => activate(item)}
@@ -143,7 +144,7 @@ export function QuickSearchModal({
                       </Typography.Text>
                     </span>
                     <Tag size="small">{item.kind}</Tag>
-                  </button>
+                  </Button>
                 </List.Item>
               )}
             />

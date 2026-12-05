@@ -1,4 +1,4 @@
-import { Card, Typography } from "@arco-design/web-react";
+import { Button, Card, Typography } from "@arco-design/web-react";
 import { Check } from "lucide-react";
 import type { Palette, Theme } from "../../../main/plugins";
 import { useT, type TranslationKey } from "../../app/i18n";
@@ -40,9 +40,9 @@ export function ThemePaletteCard({
               {colors.variants.map((variant) => {
                 const selected = variant.name === activeName;
                 return (
-                  <button
+                  <Button
                     key={variant.name}
-                    type="button"
+                    type={selected ? "outline" : "secondary"}
                     role="radio"
                     aria-checked={selected}
                     disabled={disabled}
@@ -73,7 +73,7 @@ export function ThemePaletteCard({
                         <i style={{ backgroundColor: variant.dark.accent }} />
                       </span>
                     </div>
-                  </button>
+                  </Button>
                 );
               })}
             </div>
