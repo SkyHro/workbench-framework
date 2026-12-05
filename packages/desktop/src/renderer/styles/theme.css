@@ -1,0 +1,121 @@
+@property --bg { syntax: "<color>"; inherits: true; initial-value: #f5f5f5; }
+@property --panel { syntax: "<color>"; inherits: true; initial-value: #fff; }
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #111111; }
+@property --muted { syntax: "<color>"; inherits: true; initial-value: #52525b; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #111111; }
+@property --edge { syntax: "<color>"; inherits: true; initial-value: #d4d4d8; }
+@property --issue { syntax: "<color>"; inherits: true; initial-value: #924225; }
+@property --disconnect { syntax: "<color>"; inherits: true; initial-value: #983d35; }
+@property --mention-blue { syntax: "<color>"; inherits: true; initial-value: #165ab5; }
+
+@property --theme-position { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+
+@property --contrast-ink { syntax: "<color>"; inherits: true; initial-value: black; }
+
+/* The cap is carried in the alpha of transparent black. Premultiplied mixing
+   packs the source XYZ and cap together so relative-color math can use both. */
+@function --limit-luminance(--source <color>, --cap <color>) returns <color> {
+  --packed: color-mix(in xyz-d65, var(--source) 50%, var(--cap));
+  --scaled: color(from var(--packed) xyz-d65
+    calc(x * 2 * alpha) calc(y * 2 * alpha) calc(z * 2 * alpha) /
+    clamp(0, (2 * alpha - 1) / max(.000001, y * 2 * alpha), 1));
+  result: color(from var(--scaled) srgb-linear calc(r * alpha) calc(g * alpha) calc(b * alpha) / 1);
+}
+@function --inverse-linear(--source <color>) returns <color> {
+  result: color(from var(--source) srgb-linear calc(1 - r) calc(1 - g) calc(1 - b));
+}
+
+:root {
+  --theme-duration: 200ms;
+  --warning-ink: #b45309;
+  --danger-ink: #991b1b;
+  --success-ink: #047857;
+  --danger-ink-contrast: #ffffff;
+  color-scheme: light;
+  font:
+    15px/1.6 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Microsoft YaHei",
+    sans-serif;
+  color: var(--ink);
+  background: var(--panel);
+}
+:root[data-mode="dark"] {
+  --theme-position: 100%;
+  color-scheme: dark;
+  --bg: #111113;
+  --panel: #18181b;
+  --ink: #f4f4f5;
+  --muted: #a1a1aa;
+  --accent: #ffffff;
+  --edge: #3f3f46;
+  --issue: #ffbd95;
+  --disconnect: #ffb4aa;
+  --mention-blue: #91bdff;
+  --warning-ink: #fbbf24;
+  --danger-ink: #ff9c97;
+  --success-ink: #4ade80;
+  --danger-ink-contrast: #111111;
+}
+:root[data-mode="light"] .react-flow {
+  color-scheme: light;
+}
+:root[data-mode="dark"] .react-flow {
+  color-scheme: dark;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme-motion] {
+    /* Keep the rail close to the panel's lightness while borrowing chroma
+       from the active accent. Restore the panel's L after the Lab mix. */
+    --contrast-weight: min(100%, calc(5 * var(--theme-position)), calc(5 * (100% - var(--theme-position))));
+    --contrast-ink: contrast-color(var(--panel));
+    --frame-bg: color-mix(in srgb, var(--bg), var(--panel) var(--contrast-weight));
+    --rail-chroma: lab(from var(--accent) 0 a b);
+    --rail-mix: color-mix(in lab, var(--panel) 76%, var(--rail-chroma));
+    --rail-tone: lab(from var(--rail-mix) calc(l / .76) a b);
+    --frame-rail: color-mix(in srgb, var(--bg), var(--rail-tone) var(--contrast-weight));
+    --frame-ink: color-mix(in srgb, var(--ink), var(--contrast-ink) var(--contrast-weight));
+    /* Solve (lighter + .05) / (darker + .05) for the available luminance.
+       White text uses the same calculation on its distance from white. */
+    --rail-luminance: color(from var(--frame-rail) xyz-d65 0 0 0 / y);
+    --surfaces: color-mix(in xyz-d65, var(--panel), var(--rail-luminance));
+    /* On the two surfaces, use the tighter cap. Leave room for 8-bit rounding. */
+    --dark-cap: color(from var(--surfaces) xyz-d65 0 0 0 /
+      calc((min(2 * alpha * y, 2 * alpha - 1) + .05) / 4.56 - .05));
+    --light-cap: color(from var(--surfaces) xyz-d65 0 0 0 /
+      calc(1.05 - 4.56 * (max(2 * alpha * y, 2 * alpha - 1) + .05)));
+    --dark-muted: --limit-luminance(var(--muted), var(--dark-cap));
+    --dark-accent: --limit-luminance(var(--accent), var(--dark-cap));
+    --muted-distance: --limit-luminance(--inverse-linear(var(--muted)), var(--light-cap));
+    --light-muted: color(from var(--muted-distance) srgb-linear calc(1 - r) calc(1 - g) calc(1 - b));
+    --accent-distance: --limit-luminance(--inverse-linear(var(--accent)), var(--light-cap));
+    --light-accent: color(from var(--accent-distance) srgb-linear calc(1 - r) calc(1 - g) calc(1 - b));
+    --frame-issue: color-mix(in srgb, var(--issue), var(--contrast-ink) var(--contrast-weight));
+    --frame-disconnect: color-mix(in srgb, var(--disconnect), var(--contrast-ink) var(--contrast-weight));
+    --frame-mention: color-mix(in srgb, var(--mention-blue), var(--contrast-ink) var(--contrast-weight));
+    transition-property: --theme-position, --bg, --panel, --ink, --muted, --accent, --edge, --issue, --disconnect, --mention-blue;
+    transition-duration: var(--theme-duration);
+    transition-timing-function: ease-in-out;
+  }
+  @container not (style(--theme-position: 0%) or style(--theme-position: 100%)) {
+    body {
+      --bg: var(--frame-bg);
+      --sidebar-bg: var(--frame-rail);
+      --sidebar-edge: color-mix(in srgb, var(--edge), var(--contrast-ink) calc(.22 * var(--contrast-weight)));
+      --ink: var(--frame-ink);
+      --muted: var(--dark-muted);
+      --accent: var(--dark-accent);
+      --issue: var(--frame-issue);
+      --disconnect: var(--frame-disconnect);
+      --mention-blue: var(--frame-mention);
+      color: var(--ink);
+    }
+  }
+  @container style(--contrast-ink: white) and (not (style(--theme-position: 0%) or style(--theme-position: 100%))) {
+    body {
+      --muted: var(--light-muted);
+      --accent: var(--light-accent);
+    }
+  }
+}

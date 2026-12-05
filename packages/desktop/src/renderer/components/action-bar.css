@@ -1,0 +1,146 @@
+.ui-action-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
+.section-head .ui-action-bar,
+header .ui-action-bar {
+  width: auto;
+}
+.ui-action-left,
+.ui-action-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ui-action-right {
+  margin-inline-start: auto;
+}
+.ui-action-status {
+  flex: 1 1 0px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.ui-action-status:empty,
+.ui-action-status:has(> :only-child:empty) {
+  display: none;
+}
+.ui-btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 4px 14px;
+  border-radius: 7px;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ui-btn-sketch {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: visible;
+  pointer-events: none;
+}
+.ui-btn-secondary {
+  border: 1px solid var(--edge);
+  background: var(--panel);
+  color: var(--ink);
+}
+.ui-btn-secondary:hover:enabled {
+  background: var(--bg);
+}
+.ui-btn-danger {
+  border: 1px solid var(--disconnect);
+  background: var(--panel);
+  color: var(--disconnect);
+}
+.ui-btn-danger:hover:enabled {
+  background: color-mix(in srgb, var(--disconnect) 10%, var(--panel));
+}
+.ui-btn-primary {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--panel);
+  font-weight: 600;
+}
+.ui-btn-primary:hover:enabled {
+  background: color-mix(in srgb, var(--accent) 88%, var(--ink));
+  border-color: color-mix(in srgb, var(--accent) 88%, var(--ink));
+}
+.ui-btn:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+[data-sketch] .ui-btn {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  padding: 5px 16px;
+}
+[data-sketch] .ui-btn-sketch {
+  display: block;
+}
+[data-sketch] .ui-btn-secondary .ui-btn-sketch-fill,
+[data-sketch] .ui-btn-danger .ui-btn-sketch-fill {
+  fill: var(--panel);
+  stroke: none;
+}
+[data-sketch] .ui-btn-secondary:hover:enabled .ui-btn-sketch-fill {
+  fill: var(--bg);
+}
+[data-sketch] .ui-btn-danger:hover:enabled .ui-btn-sketch-fill {
+  fill: color-mix(in srgb, var(--disconnect) 10%, var(--panel));
+}
+[data-sketch] .ui-btn-secondary .ui-btn-sketch-stroke,
+[data-sketch] .ui-btn-secondary .ui-btn-sketch-stroke-alt {
+  fill: none;
+  stroke: var(--ink);
+  vector-effect: non-scaling-stroke;
+}
+[data-sketch] .ui-btn-danger .ui-btn-sketch-stroke,
+[data-sketch] .ui-btn-danger .ui-btn-sketch-stroke-alt {
+  fill: none;
+  stroke: var(--disconnect);
+  vector-effect: non-scaling-stroke;
+}
+[data-sketch] .ui-btn-sketch-stroke {
+  stroke-width: 1.45;
+}
+[data-sketch] .ui-btn-sketch-stroke-alt {
+  stroke-width: 0.95;
+  opacity: 0.78;
+}
+[data-sketch] .ui-btn-primary .ui-btn-sketch-fill {
+  fill: var(--accent);
+}
+[data-sketch] .ui-btn-primary .ui-btn-sketch-stroke {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+}
+[data-sketch] .ui-btn-primary:hover:enabled .ui-btn-sketch-fill {
+  fill: color-mix(in srgb, var(--accent) 88%, var(--ink));
+}
+[data-sketch] .ui-btn-primary:hover:enabled .ui-btn-sketch-stroke {
+  stroke: color-mix(in srgb, var(--accent) 88%, var(--ink));
+}
+@media (max-width: 480px) {
+  .ui-action-status {
+    order: 3;
+    flex-basis: 100%;
+  }
+}

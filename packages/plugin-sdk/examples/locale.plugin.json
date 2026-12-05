@@ -1,0 +1,38 @@
+{
+  "id": "team.locales-sample",
+  "name": "示例多语言包",
+  "description": "演示一个 i18n.locale 语言插件如何同时提供多语种词条并支持在设置或详情页即时切换。",
+  "publisher": "Community",
+  "version": "1.0.0",
+  "apiVersion": 4,
+  "kind": "i18n.locale",
+  "trial": true,
+  "engines": {
+    "workbench": ">=0.1.0 <0.2.0"
+  },
+  "selected": "en-US",
+  "locales": [
+    {
+      "locale": "en-US",
+      "label": "English (US)",
+      "arcoLocale": "en-US",
+      "dir": "ltr",
+      "messages": {
+        "app.title": "Workbench",
+        "app.nav.workspace": "Workspace",
+        "app.nav.marketplace": "Marketplace"
+      }
+    },
+    {
+      "locale": "fr-FR",
+      "label": "Français",
+      "arcoLocale": "fr-FR",
+      "dir": "ltr",
+      "messages": {
+        "app.title": "Atelier",
+        "app.nav.workspace": "Espace de travail",
+        "app.nav.marketplace": "Boutique"
+      }
+    }
+  ]
+}

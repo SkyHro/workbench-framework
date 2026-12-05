@@ -1,0 +1,86 @@
+/* A host-rendered surface treatment. All ink and paper colors follow the active palette. */
+:root[data-sketch] {
+  --pencil: color-mix(in srgb, var(--muted) 35%, var(--edge));
+  --paper-grain: radial-gradient(ellipse at center, color-mix(in srgb, var(--muted) 12%, transparent) .65px, transparent .95px);
+  --drawn-corner: var(--sketch-corners, 10px 4px 9px 5px / 5px 9px 4px 10px);
+  --hand-title: "Kaiti SC", "STKaiti", "KaiTi", "Bradley Hand", cursive;
+  --sketch-shadow: 1px 2px 0 color-mix(in srgb, var(--pencil) 48%, transparent);
+}
+[data-sketch] {
+  & .layout, & aside {
+    background-image: var(--paper-grain);
+    background-size: 7px 9px;
+  }
+  & aside { border-right-style: dashed; }
+  & :is(h1, h2, h3) { font-family: var(--hand-title); }
+  & .page-title :is(h1, h3) {
+    position: relative;
+  }
+  & .page-title :is(h1, h3)::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -.13em;
+    height: 3px;
+    background: var(--accent);
+    opacity: .6;
+    clip-path: polygon(0 45%, 23% 13%, 62% 34%, 94% 5%, 100% 38%, 73% 76%, 31% 67%, 3% 100%);
+    pointer-events: none;
+  }
+  & :is(
+    aside nav button, aside .support-entry,
+    main input, main textarea, main select, fieldset, .search,
+    .plugin-icon, .dx-case, .dx-boss, .dx-mention-list, .dx-command, .dx-photo,
+    .dx-bubble, .dx-rail-preview, .dx-lightbox, .role-details, .role-card-popover, .category-picker-popover,
+    .ui-select-trigger, .ui-select-popover,
+    .support-card, .support-toast, .flow-board, .flow-terminal, .tree-node
+  ) {
+    border-radius: var(--drawn-corner);
+  }
+  & :is(
+    .plugin-actions button:not(.ui-btn), .market-controls button:not(.ui-btn), .market-sync button:not(.ui-btn),
+    .support-list header button:not(.ui-btn), .support-card > button:not(.ui-btn),
+    .support-card .actions button:not(.ui-btn), form button:not(.ui-btn), fieldset > button:not(.ui-btn),
+    main section > button:not(.ui-btn), [role="alert"] button:not(.ui-btn)
+  ) {
+    border-radius: var(--drawn-corner);
+  }
+  & :is(
+    .plugin-actions button:not(.ui-btn), .market-controls button:not(.ui-btn), .market-sync button:not(.ui-btn),
+    .support-list header button:not(.ui-btn), .support-card > button:not(.ui-btn),
+    .support-card .actions button:not(.ui-btn), form button:not(.ui-btn), fieldset > button:not(.ui-btn),
+    main section > button:not(.ui-btn), [role="alert"] button:not(.ui-btn),
+    .ui-select-trigger, .ui-select-popover, .support-card, .support-toast
+  ) {
+    box-shadow: var(--sketch-shadow);
+  }
+  & :is(.row + .row, main section) {
+    border-top-style: dashed;
+  }
+  & .subpage-tabs::after { display: none; }
+  & .subpage-count {
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+  }
+  & .subpage-count svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    fill: var(--badge-ink);
+    stroke: var(--badge-ink);
+    stroke-dasharray: var(--sketch-outline);
+    pointer-events: none;
+  }
+  .subpage-divider {
+    inset-inline-end: -4px;
+    width: 8px;
+    fill: none;
+    stroke: color-mix(in srgb, var(--muted) 42%, var(--edge));
+    stroke-width: 1.25;
+    stroke-linecap: round;
+    stroke-dasharray: var(--sketch-divider, 8 5 3 4 11 6 5 5);
+    mask-image: linear-gradient(to bottom, transparent, black 6px, black calc(100% - 6px), transparent);
+  }
+}

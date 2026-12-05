@@ -1,0 +1,59 @@
+.plugin-heading,
+.swatches {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.plugin-row {
+  padding: 0 14px 0 0 !important;
+}
+.plugin-row:hover,
+.plugin-row:has(:focus-visible) {
+  background: var(--color-fill-2);
+}
+.plugin-row .arco-list-item-main {
+  min-width: 0;
+}
+.plugin-details {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between !important;
+  gap: 12px;
+  height: auto !important;
+  padding: 12px 16px !important;
+  text-align: left;
+  color: inherit !important;
+}
+.plugin-summary {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.plugin-swatch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+  flex: none;
+}
+.plugin-swatch.kind-badge {
+  display: inline-grid;
+  grid-template-columns: none;
+  place-items: center;
+  background: var(--color-fill-2);
+  color: rgb(var(--primary-6));
+}
+.swatches i {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+}

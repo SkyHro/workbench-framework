@@ -1,0 +1,41 @@
+.category-picker-trigger[aria-expanded="true"] {
+  box-shadow: inset 0 0 0 1px rgb(var(--primary-6));
+  color: rgb(var(--primary-6));
+}
+.category-picker-trigger svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 160ms ease-out;
+}
+.category-picker-trigger[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.category-picker-popover {
+  width: min(260px, calc(100vw - 32px));
+}
+.category-picker-option {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  border-radius: 6px;
+}
+.category-picker-option[aria-selected="true"] {
+  background: var(--color-fill-2);
+  color: rgb(var(--primary-6));
+}
+.category-picker-option svg {
+  width: 15px;
+  height: 15px;
+  color: var(--color-text-3, var(--muted));
+  flex: none;
+}
+.category-picker-option[aria-selected="true"] svg {
+  color: rgb(var(--primary-6));
+}
+.category-picker-option[data-empty="true"] {
+  color: var(--color-text-3, var(--muted));
+  opacity: 0.72;
+}
+.category-picker-option .market-category-count {
+  margin-inline-start: auto;
+}

@@ -1,0 +1,26 @@
+{
+  "id": "personal.blue",
+  "name": "我的蓝调",
+  "description": "个人配色，分别定义浅色和深色模式。",
+  "publisher": "个人",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "kind": "appearance.theme",
+  "trial": true,
+  "light": {
+    "bg": "#f3f5fc",
+    "panel": "#ffffff",
+    "fg": "#202942",
+    "muted": "#535e78",
+    "accent": "#344fa4",
+    "line": "#c7cee2"
+  },
+  "dark": {
+    "bg": "#171c2c",
+    "panel": "#242b40",
+    "fg": "#f1f3ff",
+    "muted": "#b5bfd9",
+    "accent": "#a7bcff",
+    "line": "#52607c"
+  }
+}

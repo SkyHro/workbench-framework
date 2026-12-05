@@ -1,0 +1,43 @@
+{
+  "name": "@workbench/plugin-sdk",
+  "version": "2.1.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "default": "./dist/node.js"
+    }
+  },
+  "bin": {
+    "workbench-init": "./dist/init.js",
+    "workbench-check": "./dist/check.js",
+    "workbench-run": "./dist/run.js",
+    "workbench-pack": "./dist/pack.js",
+    "workbench-publish": "./dist/publish.js"
+  },
+  "files": [
+    "dist/*.d.ts",
+    "dist/*.js"
+  ],
+  "description": "Build standalone extensions for Workbench Framework",
+  "dependencies": {
+    "@jitl/quickjs-wasmfile-release-sync": "^0.32.0",
+    "commander": "^15.1.0",
+    "esbuild": "^0.28.2",
+    "quickjs-emscripten-core": "^0.32.0",
+    "semver": "^7.8.6"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node --input-type=module -e \"import { chmodSync } from 'node:fs'; for (const cli of ['dist/init.js', 'dist/check.js', 'dist/run.js', 'dist/pack.js', 'dist/publish.js']) chmodSync(cli, 0o755)\"",
+    "prepack": "pnpm run build",
+    "test": "pnpm run build && node --test tests/*.test.mts",
+    "build:examples": "tsc -p examples/workspace-overview"
+  },
+  "devDependencies": {
+    "@types/semver": "^7.8.0"
+  }
+}

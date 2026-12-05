@@ -1,0 +1,21 @@
+{
+  "extends": "./packages/desktop/tsconfig.json",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "scripts",
+    "packages/market",
+    "packages/desktop/scripts",
+    "packages/desktop/vite.config.mts",
+    "tests",
+    "packages/desktop/src/renderer/app/bridge.ts",
+    "packages/desktop/tests",
+    "packages/plugin-sdk/tests",
+    "packages/plugin-contract/tests"
+  ]
+}

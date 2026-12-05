@@ -1,0 +1,130 @@
+.mode {
+  position: relative;
+  flex-shrink: 0;
+}
+.mode-label {
+  display: grid;
+}
+.mode-label > span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity var(--theme-duration) ease-out;
+}
+.mode-label > [data-active="true"] {
+  opacity: 1;
+  transition-timing-function: ease-in;
+}
+.mode-sky {
+  display: grid;
+  justify-self: center;
+  overflow: hidden;
+}
+.mode-sky svg {
+  grid-area: 1 / 1;
+  transition: transform var(--theme-duration) ease-in-out;
+}
+.mode-sky .lucide-sun {
+  transform-origin: bottom left;
+}
+.mode-sky .lucide-moon {
+  transform-origin: bottom right;
+}
+.mode[data-mode="dark"] .lucide-sun {
+  transform: rotate(90deg);
+}
+.mode[data-mode="light"] .lucide-moon {
+  transform: rotate(-90deg);
+}
+/* The particle layer shares the 42px icon column while the orbit stays clipped. */
+.mode-particles {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 42px;
+  height: 42px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.mode-particles i {
+  --angle: -76deg;
+  --distance: 18px;
+  --stagger: 0ms;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 3px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--issue);
+  opacity: 0;
+}
+.mode-particles i:nth-child(2) { --angle: -32deg; --distance: 16px; --stagger: 45ms; }
+.mode-particles i:nth-child(3) { --angle: 16deg; --stagger: 15ms; }
+.mode-particles i:nth-child(4) { --angle: 69deg; --distance: 17px; --stagger: 75ms; }
+.mode-particles i:nth-child(5) { --angle: 124deg; --stagger: 30ms; }
+.mode-particles i:nth-child(6) { --angle: -134deg; --distance: 16px; --stagger: 65ms; }
+.mode[data-mode="dark"] .mode-particles i {
+  width: 6px;
+  height: 6px;
+  background: var(--mention-blue);
+  clip-path: polygon(50% 0, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0 50%, 36% 36%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mode-particles i {
+    animation: mode-spark 320ms ease-out calc(var(--theme-duration) + var(--stagger));
+  }
+}
+@keyframes mode-spark {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-8px) scale(.35);
+  }
+  35% { opacity: 1; }
+  55% {
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(3px - var(--distance))) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(0px - var(--distance))) scale(.4);
+  }
+}
+.toggle {
+  width: 42px;
+  padding: 0;
+  justify-content: center;
+}
+.toggle svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--rail-motion);
+}
+.toggle[aria-expanded="false"] svg {
+  transform: rotate(180deg);
+}
+/* The middle stroke bends into one continuous chevron. Its direction is
+   animated on the SVG so a click never pulls the two arms apart. */
+.toggle .menu-center {
+  transition: d 210ms ease-out;
+}
+.toggle .menu-top,
+.toggle .menu-bottom {
+  transition:
+    transform 160ms ease-out,
+    opacity 120ms ease-out;
+}
+.toggle:is(:hover, :focus-visible) .menu-center {
+  d: path("M15 6 L9 12 L15 18");
+}
+.toggle:is(:hover, :focus-visible) .menu-top {
+  opacity: 0;
+  transform: translateY(4px);
+}
+.toggle:is(:hover, :focus-visible) .menu-bottom {
+  opacity: 0;
+  transform: translateY(-4px);
+}

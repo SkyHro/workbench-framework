@@ -1,0 +1,24 @@
+{
+  "name": "@workbench/plugin-contract",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./version": {
+      "types": "./dist/version.d.ts",
+      "default": "./dist/version.js"
+    },
+    "./catalog.json": "./assets/catalog.json"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "pnpm run build && node --test tests/*.test.mts"
+  },
+  "dependencies": {
+    "@workbench/plugin-sdk": "workspace:*"
+  },
+  "type": "module"
+}

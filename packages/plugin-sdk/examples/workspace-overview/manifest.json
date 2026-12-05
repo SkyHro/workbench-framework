@@ -1,0 +1,15 @@
+{
+  "apiVersion": 2,
+  "engines": { "workbench": ">=0.1.0 <0.2.0" },
+  "kind": "extension",
+  "trial": false,
+  "id": "example.workspace-overview",
+  "version": "1.0.0",
+  "name": "工作区概览扩展",
+  "publisher": "示例作者",
+  "description": "在示例条目详情与扩展独立页面中展示结构化统计视图。",
+  "contributions": [
+    { "id": "item-summary", "slot": "item.detail", "type": "panel", "title": "条目概览" },
+    { "id": "workspace-board", "slot": "workbench.page", "type": "panel", "title": "工作区统计" }
+  ]
+}

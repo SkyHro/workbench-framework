@@ -1,0 +1,41 @@
+[
+  {
+    "id": "workbench.palettes",
+    "name": "工作台配色",
+    "description": "一套插件提供暮紫、靛蓝、陶土和森林四种配色，每种都适配浅色与深色模式。",
+    "publisher": "Workbench",
+    "version": "2.0.0",
+    "apiVersion": 1,
+    "kind": "appearance.theme",
+    "trial": true,
+    "sha256": "b0df1f46a4c2bc2a3c43d4f8f9b064d6fc2a1f20e0e85dd5f2e1849bc3742cb3"
+  },
+  {
+    "id": "workbench.sketch",
+    "name": "手绘风格",
+    "description": "为整个工作台添加纸纹、手写标题和墨线标签，沿用当前配色。",
+    "publisher": "Workbench",
+    "version": "1.1.0",
+    "apiVersion": 3,
+    "kind": "appearance.style",
+    "trial": false,
+    "engines": {
+      "workbench": ">=0.1.0 <0.2.0"
+    },
+    "sha256": "e226e4068c31a20abb6d0055098656567fe32e58c0485d885c075b78066d7b9b"
+  },
+  {
+    "id": "workbench.locales",
+    "name": "工作台多语言包",
+    "description": "官方多语言包，内置 English (en-US)、繁體中文 (zh-TW) 与 日本語 (ja-JP)，支持试用与插件内即时切换。",
+    "publisher": "Workbench",
+    "version": "1.0.0",
+    "apiVersion": 4,
+    "kind": "i18n.locale",
+    "trial": true,
+    "engines": {
+      "workbench": ">=0.1.0 <0.2.0"
+    },
+    "sha256": "c8f1e615bee715fb5f4801d7eb6541d8bf310f4c7b31bcecbb4dbed76a75c541"
+  }
+]

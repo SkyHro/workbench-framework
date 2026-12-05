@@ -1,0 +1,13 @@
+.plugin-action-slot {
+  display: inline-block;
+}
+.plugin-markdown {
+  font-size: 14px;
+  line-height: 1.65;
+}
+.plugin-markdown :first-child {
+  margin-top: 0;
+}
+.plugin-markdown :last-child {
+  margin-bottom: 0;
+}

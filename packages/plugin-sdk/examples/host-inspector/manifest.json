@@ -1,0 +1,22 @@
+{
+  "apiVersion": 2,
+  "engines": { "workbench": ">=0.1.0 <0.2.0" },
+  "kind": "extension",
+  "trial": false,
+  "id": "example.host-inspector",
+  "version": "1.0.0",
+  "name": "宿主能力示例",
+  "publisher": "示例作者",
+  "description": "演示独立扩展页面、结构化组件、插件配置、私有存储与宿主动作。",
+  "runtime": "host",
+  "permissions": [
+    { "kind": "workbench.write", "reason": "触发工作台通知与页面跳转" }
+  ],
+  "settings": [
+    { "id": "minTags", "label": "最少标签数阈值", "type": "number", "defaultValue": 1 }
+  ],
+  "contributions": [
+    { "id": "board", "slot": "workbench.page", "type": "panel", "title": "扩展工作台" },
+    { "id": "quick-action", "slot": "item.actions", "type": "panel", "title": "发送通知" }
+  ]
+}

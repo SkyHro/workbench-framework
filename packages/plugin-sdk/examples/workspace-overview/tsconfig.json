@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "moduleDetection": "legacy",
+    "target": "ES2022",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmitOnError": true,
+    "types": [],
+    "rootDir": ".",
+    "outDir": "dist"
+  },
+  "files": [
+    "activate.ts"
+  ]
+}

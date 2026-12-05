@@ -1,0 +1,189 @@
+:root {
+  --primary-ink: #ffffff;
+}
+:root[data-mode="dark"][data-monochrome] {
+  --primary-ink: #111111;
+}
+:root:not([data-sketch]) .arco-card.arco-card-bordered {
+  border: 0;
+  border-radius: 10px;
+  background: var(--surface-card, var(--color-bg-3));
+  box-shadow: var(--shadow-card);
+}
+:root:not([data-sketch]) .arco-card-header {
+  border-bottom-color: var(--color-border-1);
+}
+:root:not([data-sketch]) .arco-list:not(.arco-list-no-border) {
+  border: 0;
+  border-radius: 8px;
+  background: var(--surface-card, var(--color-bg-3));
+  box-shadow: var(--shadow-card);
+}
+:root:not([data-sketch]) .arco-list:not(.arco-list-no-border) > .arco-list-content > .arco-list-item:not(:last-child),
+:root:not([data-sketch]) .arco-list-header {
+  border-bottom-color: var(--color-border-1);
+}
+:root:not([data-sketch]) .arco-table-border .arco-table-container {
+  border: 0;
+  border-radius: 10px;
+  background: var(--surface-card, var(--color-bg-3));
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+:root:not([data-sketch]) .arco-table .arco-table-th,
+:root:not([data-sketch]) .arco-table .arco-table-td {
+  border-color: var(--color-border-1);
+}
+:root:not([data-sketch]) .arco-input-inner-wrapper {
+  height: 34px;
+  border-color: transparent;
+  background: var(--color-bg-1);
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+}
+:root:not([data-sketch]) .arco-textarea-wrapper,
+:root:not([data-sketch]) .arco-textarea {
+  border-color: transparent;
+  background: var(--color-bg-1);
+  border-radius: 8px;
+}
+:root:not([data-sketch]) .arco-select-view,
+:root:not([data-sketch]) .arco-picker {
+  min-height: 34px;
+  height: 34px;
+  border-color: transparent !important;
+  background: var(--color-bg-1) !important;
+  border-radius: 8px !important;
+  display: inline-flex;
+  align-items: center;
+}
+:root:not([data-sketch]) .arco-select-view-selector {
+  display: flex;
+  align-items: center;
+}
+:root:not([data-sketch]) .arco-input-inner-wrapper:focus-within,
+:root:not([data-sketch]) .arco-textarea:focus,
+:root:not([data-sketch]) .arco-select-focused .arco-select-view,
+:root:not([data-sketch]) .arco-picker-focused {
+  border-color: rgb(var(--primary-5)) !important;
+  background: var(--color-bg-2) !important;
+}
+:root:not([data-sketch]) .arco-btn:not(.arco-btn-circle):not(.arco-btn-long) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 8px;
+}
+.arco-btn {
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease, opacity 140ms ease;
+}
+:root:not([data-sketch]) .arco-btn:not(.arco-btn-mini):not(.arco-btn-small):not(.arco-btn-large):not(.arco-btn-text) {
+  height: 34px;
+  min-height: 34px;
+}
+:root:not([data-sketch]) .arco-btn-small {
+  border-radius: 7px;
+}
+:root:not([data-sketch]) .arco-btn-mini {
+  border-radius: 6px;
+}
+:root:not([data-sketch]) .arco-btn > svg + span,
+:root:not([data-sketch]) .arco-btn > .arco-icon + span {
+  margin-left: 0 !important;
+}
+:root:not([data-sketch]) .arco-btn > svg,
+:root:not([data-sketch]) .arco-btn > .arco-icon {
+  flex: none;
+  margin-right: 0 !important;
+}
+:root:not([data-sketch]) .arco-btn-secondary {
+  border-color: transparent;
+  background: var(--color-fill-2);
+}
+:root:not([data-sketch]) .arco-btn-secondary:hover {
+  background: var(--color-fill-3);
+}
+:root:not([data-sketch]) .arco-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+:root:not([data-sketch]) .arco-modal,
+:root:not([data-sketch]) .arco-dropdown-menu,
+:root:not([data-sketch]) .arco-select-popup {
+  border: 0;
+  border-radius: 10px;
+  box-shadow: var(--shadow-popover);
+}
+.arco-select-popup .arco-select-option {
+  display: flex;
+  align-items: center;
+  height: auto;
+  min-height: 36px;
+  padding: 7px 12px;
+  line-height: 1.35;
+}
+.arco-select-popup .arco-select-option-selected {
+  font-weight: 400;
+}
+:root:not([data-sketch]) .arco-message {
+  border: 0;
+  border-radius: 10px;
+  box-shadow: var(--shadow-popover);
+}
+:root:not([data-sketch]) .workbench-status-card {
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: var(--surface-card, var(--color-bg-3));
+  box-shadow: var(--shadow-card);
+}
+:root[data-mode="dark"][data-monochrome] .arco-btn-primary:not(.arco-btn-disabled):not(.arco-btn-status-danger):hover,
+:root[data-mode="dark"][data-monochrome] .arco-btn-primary:not(.arco-btn-disabled):not(.arco-btn-status-danger):active {
+  background: rgb(var(--primary-5));
+  border-color: rgb(var(--primary-5));
+}
+.arco-btn-primary:not(.arco-btn-disabled):not(.arco-btn-status-danger):not(.arco-btn-status-warning):not(.arco-btn-status-success),
+.arco-btn-primary:not(.arco-btn-disabled):not(.arco-btn-status-danger):not(.arco-btn-status-warning):not(.arco-btn-status-success):not(.arco-btn-loading):hover,
+.arco-btn-primary:not(.arco-btn-disabled):not(.arco-btn-status-danger):not(.arco-btn-status-warning):not(.arco-btn-status-success):not(.arco-btn-loading):active {
+  color: var(--primary-ink);
+}
+body .arco-btn-primary.arco-btn-disabled:not(.arco-btn-status-danger):not(.arco-btn-status-warning):not(.arco-btn-status-success) {
+  color: color-mix(in srgb, var(--primary-ink) 68%, transparent);
+}
+.arco-switch-checked .arco-switch-dot {
+  background: var(--primary-ink);
+}
+.arco-switch-checked .arco-switch-text {
+  color: var(--primary-ink);
+}
+.arco-checkbox-checked .arco-checkbox-icon-check {
+  color: var(--primary-ink);
+}
+.arco-radio-checked .arco-radio-mask::after {
+  background: var(--primary-ink);
+}
+:root[data-mode="dark"][data-monochrome] .arco-menu-selected,
+:root[data-mode="dark"][data-monochrome] .arco-menu-selected .arco-icon {
+  color: var(--color-text-1);
+}
+.arco-empty .arco-empty-description {
+  color: var(--color-text-3, var(--muted));
+}
+.arco-btn-secondary.arco-btn-status-danger:not(.arco-btn-disabled) {
+  color: var(--danger-ink);
+  background-color: color-mix(in srgb, var(--danger-ink) 10%, transparent);
+}
+.arco-btn-secondary.arco-btn-status-danger:not(.arco-btn-disabled):not(.arco-btn-loading):hover {
+  color: var(--danger-ink);
+  background-color: color-mix(in srgb, var(--danger-ink) 16%, transparent);
+}
+.arco-btn-secondary.arco-btn-status-danger:not(.arco-btn-disabled):not(.arco-btn-loading):active {
+  color: var(--danger-ink);
+  background-color: color-mix(in srgb, var(--danger-ink) 22%, transparent);
+}
+.arco-btn-text.arco-btn-status-danger:not(.arco-btn-disabled),
+.arco-btn-text.arco-btn-status-danger:not(.arco-btn-disabled):not(.arco-btn-loading):hover {
+  color: var(--danger-ink);
+}
