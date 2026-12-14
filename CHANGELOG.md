@@ -2,6 +2,12 @@
 
 所有对外发布的 npm 包变更记录如下。
 
+## @skyhro/workbench-core@0.2.2 (2026-12-14)
+
+### 问题修复
+
+- stabilize settings navigation and narrow modal sizing (#10) (`0734aee`)
+
 ## @skyhro/workbench-core@0.2.1 (2026-12-14)
 
 ### 问题修复
