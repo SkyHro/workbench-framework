@@ -203,7 +203,6 @@
 @media (max-width: 620px) {
   .settings-shell {
     flex-direction: column;
-    height: auto;
   }
   .settings-sidebar {
     width: 100%;
