@@ -1,6 +1,6 @@
 {
   "name": "@skyhro/workbench-plugin-contract",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Shared plugin manifest contract, semver comparator, and built-in catalog",
   "license": "MIT",
   "repository": "github:SkyHro/workbench-framework",
