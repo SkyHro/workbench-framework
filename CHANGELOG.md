@@ -2,6 +2,12 @@
 
 所有对外发布的 npm 包变更记录如下。
 
+## @skyhro/workbench-core@0.2.1 (2026-12-14)
+
+### 问题修复
+
+- prevent document overflow from notification portals (`c6299fe`)
+
 ## @skyhro/workbench-plugin-sdk@2.1.1 (2026-12-14)
 
 ### 其他改动
